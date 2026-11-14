@@ -1,0 +1,36 @@
+{
+  "Metadata": {
+    "title": "FCPX Studio — Extensions professionnelles pour Final Cut Pro",
+    "description": "Des extensions conçues pour accélérer votre montage dans Final Cut Pro."
+  },
+  "Nav": {
+    "extensions": "Extensions",
+    "support": "Support",
+    "contact": "Contact",
+    "language": "Langue"
+  },
+  "Common": {
+    "buy": "Acheter",
+    "download": "Télécharger",
+    "version": "Version",
+    "features": "Fonctionnalités",
+    "documentation": "Documentation",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "securePayment": "Paiement sécurisé",
+    "learnMore": "En savoir plus",
+    "compatibility": "Compatibilité"
+  },
+  "Home": {
+    "heroTitle": "Montez plus vite.",
+    "heroSubtitle": "Des extensions Final Cut Pro conçues pour automatiser les tâches répétitives et garder votre attention sur le montage.",
+    "heroCta": "Découvrir les extensions"
+  },
+  "Checkout": {
+    "thankYou": "Merci pour votre achat"
+  },
+  "Footer": {
+    "rights": "Tous droits réservés.",
+    "trademark": "Final Cut Pro et macOS sont des marques d’Apple Inc. FCPX Studio n’est pas affilié à Apple."
+  }
+}

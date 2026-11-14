@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trim Assist — FCPX Studio (design mockup)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>:root { --product-accent: #ff6b3d; }</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header surface-dark">
+  <nav class="container-wide nav" aria-label="Main">
+    <a class="logo" href="index.html" aria-label="FCPX Studio — Home"><img src="../public/brand/fcpxstudio-logo-white-400.png" alt="FCPX Studio" width="56" height="22"></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="extensions.html" aria-current="page">Extensions</a>
+      <a href="assets.html">Assets</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="nav-right">
+      <a class="locale" href="#" aria-label="Change language">EN</a>
+      <button class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span></button>
+    </div>
+  </nav>
+  <div class="mobile-menu">
+    <a href="index.html">Home</a>
+    <a href="extensions.html">Extensions</a>
+      <a href="assets.html">Assets</a>
+    <a href="#">Contact</a>
+  </div>
+</header>
+
+<!-- ============ 0. SOUS-NAVIGATION PRODUIT ============ -->
+<div class="subnav surface-dark">
+  <div class="container-wide">
+    <span class="subnav-title">Trim Assist</span>
+    <div class="subnav-right">
+      <nav class="subnav-links" aria-label="Product">
+        <a href="#overview">Overview</a>
+        <a href="#features">Features</a>
+        <a href="#specs">Specs</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="#" data-buy="merci.html">Buy</a>
+    </div>
+  </div>
+</div>
+
+<main>
+
+  <!-- ============ 1. HERO PRODUIT ============ -->
+  <section id="overview" class="surface-dark hero hero-glow">
+    <div class="container hero-text">
+      <div class="app-icon" style="margin-inline:auto" aria-hidden="true"></div>
+      <p class="eyebrow">Trim Assist</p>
+      <h1 class="display balance gradient-text">Rough cut in minutes.</h1>
+      <p class="lead measure balance">Trim Assist detects silences, repeated takes and false starts, then assembles a clean first cut directly on your Final Cut Pro timeline.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#" data-buy="merci.html">Buy — €79</a>
+        <a class="link" href="#demo">Watch the demo</a>
+      </div>
+      <p class="small muted">One-time purchase · Lifetime access</p>
+      <div class="badges" style="margin-top:24px">
+        <span class="badge">Final Cut Pro 10.6+</span>
+        <span class="badge">macOS 13+</span>
+        <span class="badge">Apple silicon</span>
+      </div>
+    </div>
+    <div class="container-wide reveal">
+      <div class="media-ph" data-label="Hero video · autoplay, muted, loop"></div>
+    </div>
+  </section>
+
+  <!-- ============ 2. BÉNÉFICE PRINCIPAL ============ -->
+  <section id="demo" class="section surface-dark">
+    <div class="container">
+      <div class="center reveal">
+        <h2 class="h2 balance">45 minutes of cleanup.<br>Now two.</h2>
+        <p class="lead measure balance" style="margin-top:20px">Interviews, podcasts, vlogs: Trim Assist handles the tedious first pass so you can start where the real editing begins.</p>
+      </div>
+
+      <div class="ba reveal" style="margin-top:56px" aria-label="Before and after comparison">
+        <div class="ba-pane before">
+          <span class="ba-label">Before</span>
+          <div class="fcp-timeline">
+            <div class="track v tall"><i style="left:0%;width:6%"></i><i style="left:7%;width:3%"></i><i style="left:12%;width:9%"></i><i style="left:22%;width:4%"></i><i style="left:28%;width:7%"></i><i style="left:36%;width:2%"></i><i style="left:40%;width:11%"></i><i style="left:53%;width:5%"></i><i style="left:60%;width:8%"></i><i style="left:70%;width:3%"></i><i style="left:75%;width:9%"></i><i style="left:86%;width:6%"></i><i style="left:94%;width:5%"></i></div>
+            <div class="track a"><i style="left:0%;width:20%"></i><i style="left:22%;width:14%"></i><i style="left:40%;width:30%"></i><i style="left:75%;width:24%"></i></div>
+            <div class="track a"><i style="left:5%;width:12%"></i><i style="left:44%;width:9%"></i></div>
+          </div>
+        </div>
+        <div class="ba-pane after">
+          <span class="ba-label">After</span>
+          <div class="fcp-timeline">
+            <div class="track fx"><i style="left:0%;width:58%"></i></div>
+            <div class="track v tall"><i style="left:0%;width:15%"></i><i style="left:15.3%;width:20%"></i><i style="left:35.6%;width:12%"></i><i style="left:47.9%;width:10%"></i></div>
+            <div class="track a"><i style="left:0%;width:58%"></i></div>
+          </div>
+        </div>
+        <div class="ba-handle" aria-hidden="true"></div>
+        <input type="range" min="0" max="100" value="62" aria-label="Comparison position">
+      </div>
+
+      <div class="ba-stats reveal">
+        <div class="stat"><b>45 min</b><span>Manual cleanup</span></div>
+        <div class="stat accent"><b>2 min</b><span>With Trim Assist</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. CAS D'USAGE ============ -->
+  <section class="section surface-subtle">
+    <div class="container-wide">
+      <h2 class="h2 center balance reveal" style="margin-bottom:56px">Made for talking footage.</h2>
+      <div class="grid grid-3">
+        <div class="tile reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+          <h3>Interviews</h3>
+          <p>Remove hesitations and dead air across hours of rushes.</p>
+        </div>
+        <div class="tile reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5-6-3.5z"/></svg>
+          <h3>YouTube &amp; vlogs</h3>
+          <p>Keep the best take of every sentence, automatically.</p>
+        </div>
+        <div class="tile reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6M8 6v12M12 3v18M16 7v10M20 10v4"/></svg>
+          <h3>Podcasts</h3>
+          <p>Multicam podcasts cleaned up without touching the sync.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. FONCTIONNALITÉS ============ -->
+  <section id="features" class="section">
+    <div class="container-wide">
+      <div class="feature reveal">
+        <div class="stack" style="--stack:16px">
+          <p class="eyebrow">Silence detection</p>
+          <h3 class="h2 balance">Hears what you don't need.</h3>
+          <p class="lead">Adjustable threshold and padding, so cuts never feel abrupt.</p>
+        </div>
+        <div class="media-ph" data-label="Interface capture"></div>
+      </div>
+      <div class="feature reverse reveal">
+        <div class="stack" style="--stack:16px">
+          <p class="eyebrow">Take selection</p>
+          <h3 class="h2 balance">Keeps the best take.</h3>
+          <p class="lead">Repeated sentences are grouped and the last complete take is kept by default.</p>
+        </div>
+        <div class="media-ph" data-label="Interface capture"></div>
+      </div>
+      <div class="feature reveal">
+        <div class="stack" style="--stack:16px">
+          <p class="eyebrow">Non-destructive</p>
+          <h3 class="h2 balance">Every cut stays editable.</h3>
+          <p class="lead">The result is a regular Final Cut Pro timeline. Nothing is rendered, nothing is lost.</p>
+        </div>
+        <div class="media-ph" data-label="Interface capture"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. INTÉGRATION FINAL CUT PRO ============ -->
+  <section class="section surface-dark">
+    <div class="container-wide">
+      <div class="center reveal" style="margin-bottom:56px">
+        <p class="eyebrow">Integration</p>
+        <h2 class="h2 balance" style="margin-top:12px">Right inside the Inspector.</h2>
+        <p class="lead measure balance" style="margin-top:20px">Trim Assist appears in Final Cut Pro like any built-in effect. No separate app, no round-trip.</p>
+      </div>
+
+      <div class="fcp reveal" aria-hidden="true">
+        <div class="fcp-bar"><span></span><span></span><span></span></div>
+        <div class="fcp-top with-plugin">
+          <div class="fcp-browser"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="fcp-viewer"><div class="fcp-frame"></div></div>
+          <div class="fcp-plugin">
+            <b>Trim Assist</b>
+            <div class="row">Threshold <span class="slider" style="--v:62%"></span></div>
+            <div class="row">Padding <span class="slider" style="--v:30%"></span></div>
+            <div class="row">Takes <span class="slider" style="--v:80%"></span></div>
+            <div class="row">Preview <span class="slider" style="--v:100%"></span></div>
+          </div>
+        </div>
+        <div class="fcp-timeline">
+          <div class="fcp-ruler"></div>
+          <div class="track fx"><i style="left:1%;width:60%"></i></div>
+          <div class="track v tall"><i style="left:1%;width:15%"></i><i style="left:16.3%;width:20%"></i><i style="left:36.6%;width:12%"></i><i style="left:48.9%;width:12%"></i></div>
+          <div class="track a"><i style="left:1%;width:60%"></i></div>
+          <div class="playhead"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-3 steps container" style="margin-top:80px;padding:0">
+        <div class="step reveal"><h3>Install</h3><p>Open the installer. Trim Assist is added to Final Cut Pro automatically.</p></div>
+        <div class="step reveal"><h3>Activate</h3><p>Enter the license key you received by email. Two Macs included.</p></div>
+        <div class="step reveal"><h3>Apply</h3><p>Drag Trim Assist onto your clip from the Effects browser.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. DÉMONSTRATION DÉTAILLÉE ============ -->
+  <section class="section surface-subtle">
+    <div class="container-wide">
+      <h2 class="h2 center balance reveal" style="margin-bottom:56px">See it on a real project.</h2>
+      <div class="grid grid-2">
+        <div class="media-ph reveal tile-wide" data-label="Long demo video"></div>
+        <div class="media-ph reveal" data-label="Capture"></div>
+        <div class="media-ph reveal" data-label="Capture"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 7. SPÉCIFICATIONS ============ -->
+  <section id="specs" class="section">
+    <div class="container">
+      <h2 class="h2 reveal" style="margin-bottom:40px">Specifications</h2>
+      <dl class="specs reveal">
+        <div><dt>Final Cut Pro</dt><dd>10.6 or later</dd></div>
+        <div><dt>macOS</dt><dd>13 Ventura or later</dd></div>
+        <div><dt>Processor</dt><dd>Apple silicon (native) · Intel</dd></div>
+        <div><dt>Languages</dt><dd>English, French</dd></div>
+        <div><dt>License</dt><dd>Lifetime access, 2 Macs</dd></div>
+        <div><dt>Free trial</dt><dd>7 days, all features included</dd></div>
+        <div><dt>Updates</dt><dd>Free updates for version 1.x</dd></div>
+        <div><dt>Current version</dt><dd>1.2.0 — <a class="link" href="#">Release notes</a></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ 8. FAQ PRODUIT ============ -->
+  <section id="faq" class="section surface-subtle">
+    <div class="container">
+      <h2 class="h2 reveal" style="margin-bottom:40px">Questions</h2>
+      <div class="faq reveal">
+        <details>
+          <summary>Does Trim Assist modify my original media?</summary>
+          <p>No. It only creates edits on your timeline. Your original files are never touched.</p>
+        </details>
+        <details>
+          <summary>Can I use my license on two Macs?</summary>
+          <p>Yes. Each license includes two activations. You can move an activation to another Mac at any time.</p>
+        </details>
+        <details>
+          <summary>Which languages are detected?</summary>
+          <p>Silence detection works with any language. Take grouping currently supports English and French.</p>
+        </details>
+        <details>
+          <summary>How does the free trial work?</summary>
+          <p>Click “Try free for 7 days” and enter your email: you receive a trial key and the download link. The trial includes every feature for 7 days. When you’re ready, buy a license to keep using Trim Assist with lifetime access.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 9. CTA FINAL ============ -->
+  <section class="section surface-dark hero-glow">
+    <div class="container center reveal">
+      <div class="app-icon" style="margin:0 auto 24px" aria-hidden="true"></div>
+      <h2 class="h2 balance">Start where the real editing begins.</h2>
+      <p class="lead measure balance" style="margin-top:20px">Silence detection, take selection, non-destructive cuts.</p>
+      <div style="margin-top:32px">
+        <p class="price">€79 <small>One-time purchase · Lifetime access · VAT calculated at checkout</small></p>
+      </div>
+      <div class="actions" style="margin-top:24px">
+        <a class="btn btn-primary" href="#" data-buy="merci.html">Buy Trim Assist</a>
+        <a class="btn btn-secondary" href="#" data-buy="merci.html?trial=1">Try free for 7 days</a>
+      </div>
+      <p class="small muted" style="margin-top:16px">Secure payment by Paddle</p>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container-wide">
+    <div class="footer-brand"><img src="../public/brand/fcpxstudio-logo-400.png" alt="FCPX Studio" width="71" height="28"></div>
+    <div class="footer-cols">
+      <div>
+        <h4>Extensions</h4>
+        <ul><li><a href="product.html">Trim Assist</a></li><li><a href="#">Caption Flow</a></li><li><a href="#">Media Sort</a></li><li><a href="extensions.html">All extensions</a></li></ul>
+      </div>
+      <div>
+        <h4>Free assets</h4>
+        <ul><li><a href="asset.html">Titles</a></li><li><a href="#">Transitions</a></li><li><a href="#">Effects</a></li><li><a href="assets.html">All assets</a></li></ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul><li><a href="#">Installation</a></li><li><a href="#">Activate a license</a></li><li><a href="#">Downloads</a></li><li><a href="#">FAQ</a></li></ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul><li><a href="#">Contact</a></li><li><a href="#">Legal notice</a></li><li><a href="#">Terms of sale</a></li><li><a href="#">Privacy</a></li><li><a href="#">Refunds</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>
+        <p>© 2026 FCPX Studio. All rights reserved.</p>
+        <p>Final Cut Pro and macOS are trademarks of Apple Inc. FCPX Studio is not affiliated with Apple.</p>
+      </div>
+      <p>Secure payment by Paddle · <a href="#">English</a> / <a href="#">Français</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="demo.js"></script>
+</body>
+</html>
