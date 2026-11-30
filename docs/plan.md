@@ -275,41 +275,19 @@ Les secrets Paddle éventuels ne doivent jamais être exposés dans le code navi
 
 # Téléchargement des logiciels
 
-Le backend du site web doit uniquement fournir un endpoint de téléchargement simple.
-
-Exemple :
-
-```txt
-GET /api/download/[productSlug]
-```
-
-ou une variante basée sur une version :
-
-```txt
-GET /api/download/[productSlug]/[version]
-```
-
-## Rôle de cet endpoint
-
-L’endpoint doit :
-
-1. recevoir le produit demandé ;
-2. retrouver le fichier correspondant ;
-3. rediriger vers l’URL du fichier ou retourner le fichier à télécharger.
-
-Exemple de fonctionnement :
+Pas d’endpoint de téléchargement : le bouton « Télécharger » pointe directement vers le fichier sur Cloudflare R2.
 
 ```txt
 Utilisateur clique sur “Télécharger”
         ↓
-Le navigateur appelle /api/download/mon-logiciel
-        ↓
-Le backend retourne une redirection vers le fichier
+https://download.fcpxstudio.shop/<version.download_path>
         ↓
 Le téléchargement démarre
 ```
 
-Cet endpoint ne demande pas :
+Le chemin vient de la version courante du produit (catalogue DataAPI).
+
+Ce lien ne demande pas :
 
 - de connexion utilisateur ;
 - de clé de licence ;
@@ -355,19 +333,7 @@ Ils peuvent être hébergés :
 - sur Bunny Storage ;
 - sur Scaleway Object Storage.
 
-Le site doit pouvoir associer un produit à une URL ou un chemin de téléchargement.
-
-Exemple de données locales :
-
-```ts
-{
-  slug: "mon-logiciel",
-  version: "1.0.0",
-  downloadUrl: "https://downloads.example.com/mon-logiciel/mon-logiciel-1.0.0.zip"
-}
-```
-
-L’endpoint `/api/download/[productSlug]` peut simplement effectuer une redirection HTTP vers cette URL.
+Choix retenu : Cloudflare R2, bucket public sur `https://download.fcpxstudio.shop`. Chaque version stocke en base son chemin relatif (`ProductVersion.download_path`, ex. `mon-logiciel/MonLogiciel-1.0.0.pkg`), et le site construit le lien `<base>/<download_path>`.
 
 ---
 
@@ -381,7 +347,7 @@ NEXT_PUBLIC_SITE_URL=https://example.com
 NEXT_PUBLIC_PADDLE_CLIENT_TOKEN=...
 NEXT_PUBLIC_PADDLE_ENVIRONMENT=sandbox
 
-DOWNLOAD_STORAGE_BASE_URL=https://downloads.example.com
+NEXT_PUBLIC_DOWNLOAD_URL=https://download.fcpxstudio.shop
 ```
 
 Prévoir un fichier :

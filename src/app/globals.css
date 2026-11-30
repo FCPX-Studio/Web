@@ -1,59 +1,438 @@
 @import "tailwindcss";
 
 /*
- * Design tokens FCPX Studio — direction hybride :
- * sections éditoriales claires (surface "light") + sections produit sombres
- * (classe .surface-dark). Voir docs/structure-design.md.
+ * FCPX Studio — design system.
+ * Source de référence visuelle : design/ (maquette HTML/CSS) et docs/structure-design.md.
+ *
+ * Organisation :
+ * - tokens (couleurs, espacements) en variables CSS, exposés à Tailwind via @theme ;
+ * - surfaces (.surface-dark / .surface-subtle) en @layer base, donc surchargeables par les utilitaires ;
+ * - typographie et conteneurs en @utility ;
+ * - effets complexes (carte produit "verre", aperçus d'assets) en @layer components.
  */
+
+/* ---------- Points d'arrêt (ceux d'Apple) : sm = tablette, lg = desktop ---------- */
+@theme {
+  --breakpoint-sm: 45.875rem; /* 734px */
+  --breakpoint-lg: 66.75rem; /* 1068px */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Tokens ---------- */
 :root {
   --bg: #ffffff;
   --bg-subtle: #f5f5f7;
+  --card: #ffffff;
   --fg: #1d1d1f;
   --fg-muted: #6e6e73;
   --border: #d2d2d7;
   --accent: #0071e3;
   --accent-hover: #0077ed;
-  --card: #ffffff;
-}
 
-.surface-dark {
-  --bg: #000000;
-  --bg-subtle: #0a0a0a;
-  --fg: #f5f5f7;
-  --fg-muted: #a1a1a6;
-  --border: #2c2c2e;
-  --accent: #2997ff;
-  --accent-hover: #47a6ff;
-  --card: #1c1c1e;
-  background: var(--bg);
-  color: var(--fg);
+  --radius-card: 24px;
+  --radius-media: 16px;
+
+  --gutter: 16px;
+  --section-y: 96px;
+  --header-h: 44px;
+
+  /* Couleur propre au produit, redéfinie par carte ou par page */
+  --product-accent: #2997ff;
+}
+@media (width >= 45.875rem) {
+  :root { --gutter: 24px; }
+}
+@media (width >= 66.75rem) {
+  :root { --section-y: 160px; --header-h: 48px; }
 }
 
 @theme inline {
   --color-bg: var(--bg);
   --color-bg-subtle: var(--bg-subtle);
+  --color-card: var(--card);
   --color-fg: var(--fg);
   --color-fg-muted: var(--fg-muted);
   --color-border: var(--border);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
-  --color-card: var(--card);
+  --color-product: var(--product-accent);
   --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont,
     "Helvetica Neue", Arial, sans-serif;
   --font-mono: var(--font-geist-mono);
 }
 
-body {
-  background: var(--bg);
-  color: var(--fg);
-  font-family: var(--font-sans);
+/* ---------- Base et surfaces ---------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h) + 64px);
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  [hidden] { display: none !important; }
+
+  .surface-dark {
+    --bg: #000000;
+    --bg-subtle: #0a0a0a;
+    --card: #1c1c1e;
+    --fg: #f5f5f7;
+    --fg-muted: #a1a1a6;
+    --border: #2c2c2e;
+    --accent: #2997ff;
+    --accent-hover: #47a6ff;
+    background: var(--bg);
+    color: var(--fg);
+  }
+  .surface-subtle { background: var(--bg-subtle); }
+}
+
+/* ---------- Typographie ---------- */
+@utility type-display {
+  font-size: 48px; line-height: 1.05; font-weight: 600; letter-spacing: -0.035em; text-wrap: balance;
+  @media (width >= 66.75rem) { font-size: 80px; }
+}
+@utility type-h2 {
+  font-size: 36px; line-height: 1.08; font-weight: 600; letter-spacing: -0.03em; text-wrap: balance;
+  @media (width >= 66.75rem) { font-size: 56px; }
+}
+@utility type-h3 {
+  font-size: 24px; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance;
+  @media (width >= 66.75rem) { font-size: 32px; }
+}
+@utility type-eyebrow {
+  font-size: 14px; font-weight: 600; letter-spacing: -0.01em; color: var(--product-accent);
+  @media (width >= 66.75rem) { font-size: 17px; }
+}
+@utility type-lead {
+  font-size: 19px; line-height: 1.4; color: var(--fg-muted); text-wrap: balance;
+  @media (width >= 66.75rem) { font-size: 21px; }
+}
+
+/* ---------- Conteneurs et rythme ---------- */
+@utility wrap {
+  width: 100%; margin-inline: auto; padding-inline: var(--gutter);
+  max-width: calc(980px + 2 * var(--gutter));
+}
+@utility wrap-wide {
+  width: 100%; margin-inline: auto; padding-inline: var(--gutter);
+  max-width: calc(1280px + 2 * var(--gutter));
+}
+@utility section-y { padding-block: var(--section-y); }
+
+/* ---------- Composants à effets ---------- */
+@layer components {
+  /* Lien texte avec chevron : "En savoir plus ›" */
+  .link-chevron { color: var(--accent); }
+  .link-chevron::after { content: "\00a0›"; display: inline-block; transition: transform 400ms var(--ease-out-soft); }
+  .link-chevron:hover { text-decoration: underline; }
+
+  /* Placeholder de média tant que les vraies vidéos/captures n'existent pas */
+  .media-ph {
+    position: relative; overflow: hidden; aspect-ratio: 16 / 9; border-radius: var(--radius-media);
+    background:
+      radial-gradient(circle at 75% 30%, color-mix(in srgb, var(--product-accent) 55%, transparent), transparent 55%),
+      radial-gradient(circle at 20% 90%, rgb(41 151 255 / 0.25), transparent 50%),
+      #111113;
+  }
+  .media-ph::after {
+    content: attr(data-label); position: absolute; left: 16px; bottom: 12px;
+    font-size: 12px; color: rgb(255 255 255 / 0.5);
+  }
+
+  /* Halo de la couleur produit derrière un hero */
+  .hero-glow { position: relative; isolation: isolate; }
+  .hero-glow::before {
+    content: ""; position: absolute; inset: 10% 10% auto; height: 60%; z-index: -1; pointer-events: none;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--product-accent) 35%, transparent), transparent);
+    filter: blur(40px);
+  }
+}
+
+/* ---------- Carte produit premium ----------
+ * Grille de deux colonnes ; une carte restée seule en fin de liste (nombre impair) est centrée
+ * sur sa ligne, à la même largeur que les autres.
+ * Survol : lentille "liquid glass" limitée au texte + bordure réactive (position du curseur
+ * fournie par GlassLink via --mx/--my et --mx2/--my2).
+ */
+@property --glow { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+@layer components {
+  .product-grid { display: grid; gap: 24px; }
+  @media (width >= 45.875rem) {
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+    .product-grid > .product-card:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc((100% - 24px) / 2); }
+  }
+
+  .product-card {
+    --mx: 50%; --my: 0%;
+    position: relative; isolation: isolate;
+    display: flex; flex-direction: column; text-align: center;
+    border-radius: var(--radius-card); overflow: hidden;
+    background: var(--card);
+    transition: --glow 600ms var(--ease-out-soft);
+  }
+  .product-card-body {
+    position: relative;
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    padding: 48px 24px 40px;
+  }
+  .product-card-media { order: 2; margin-top: auto; position: relative; overflow: hidden; aspect-ratio: 16 / 10; }
+  .product-card-media > * { width: 100%; height: 100%; object-fit: cover; aspect-ratio: auto; border-radius: 0; transition: filter 700ms var(--ease-out-soft); }
+  .product-card-media::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(70% 90% at 50% 100%, color-mix(in srgb, var(--product-accent) 45%, transparent), transparent 70%);
+    opacity: 0; transition: opacity 700ms var(--ease-out-soft);
+  }
+  /* Fond noir sous les dégradés de la carte ; bannière atténuée dessous (placeholder sans fond, en mode screen) */
+  .product-card-media { background: #000; }
+  .product-card-media > .media-ph { background-color: #000; }
+  .product-card-media > .product-card-banner { opacity: 0.5; }
+  .product-card-media > .product-card-banner + .media-ph { background-color: transparent; mix-blend-mode: screen; }
+  /* Icône d'application centrée sur le visuel, au-dessus du halo */
+  .product-card-media > .product-card-icon {
+    position: absolute; top: 50%; left: 50%; z-index: 1; translate: -50% -50%;
+    width: clamp(88px, 22%, 128px); height: auto; aspect-ratio: 1;
+    filter: drop-shadow(0 12px 28px rgb(0 0 0 / 0.45));
+    transition: filter 2000ms var(--ease-out-soft), scale 700ms var(--ease-out-soft);
+  }
+  @media (width >= 66.75rem) {
+    .product-card-body { padding: 64px 48px 48px; }
+  }
+
+  /* Lentille : légère réfraction (luminosité/saturation) sous le curseur, sans flou */
+  .product-card-body::before {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: color-mix(in srgb, var(--product-accent) 5%, rgb(255 255 255 / 0.08));
+    backdrop-filter: saturate(1.45) brightness(1.07) contrast(1.03);
+    mask:
+      radial-gradient(320px 240px at var(--mx) var(--my), #000, rgb(0 0 0 / 0.45) 40%, transparent 72%),
+      radial-gradient(260px 320px at var(--mx2, var(--mx)) var(--my2, var(--my)), rgb(0 0 0 / 0.5), transparent 70%);
+    opacity: var(--glow);
+  }
+  /* Bordure "verre" : reflet clair près du curseur, liseré à peine teinté ailleurs */
+  .product-card::after {
+    content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+    border-radius: inherit; padding: 1px;
+    background:
+      radial-gradient(240px 180px at var(--mx) var(--my),
+        color-mix(in srgb, color-mix(in srgb, var(--product-accent) 40%, #fff) calc(var(--glow) * 90%), transparent), transparent 75%),
+      linear-gradient(color-mix(in srgb, var(--product-accent) calc(var(--glow) * 10%), rgb(0 0 0 / 0.05)) 0 0);
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+  @media (hover: hover) {
+    .product-card:hover { --glow: 1; }
+    .product-card:hover .product-card-media > * { filter: brightness(1.04) saturate(1.05); }
+    .product-card:hover .product-card-media::after { opacity: 0.5; }
+    .product-card:hover .product-card-media > .product-card-icon { filter: drop-shadow(0 16px 32px rgb(0 0 0 / 0.5)) brightness(1.04); scale: 1.06; }
+    .product-card:hover .link-chevron::after { transform: translateX(4px); }
+  }
+  .product-card:focus-visible { outline-offset: 4px; border-radius: var(--radius-card); }
+}
+
+/* ---------- Aperçus d'assets (placeholders animés, joués au survol) ----------
+ * Provisoires : seront remplacés par les visuels définitifs (champ `cover` des données).
+ */
+@layer components {
+  .asset-thumb {
+    position: relative; aspect-ratio: 16 / 10; border-radius: var(--radius-media); overflow: hidden;
+    background: #111113; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+    display: grid; place-items: center;
+    transition: transform 500ms var(--ease-out-soft), box-shadow 500ms var(--ease-out-soft);
+  }
+  .asset-thumb * { animation-play-state: paused !important; }
+  .asset-card:hover .asset-thumb *, .asset-item:hover .asset-thumb *, .asset-thumb[data-playing] * { animation-play-state: running !important; }
+  @media (hover: none) { .asset-thumb * { animation-play-state: running !important; } }
+  @media (hover: hover) {
+    .asset-card:hover .asset-thumb { transform: translateY(-4px); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14), 0 24px 48px -24px rgb(0 0 0 / 0.8); }
+  }
+
+  .preview-title { background: radial-gradient(circle at 30% 20%, #4b3bd6, transparent 60%), linear-gradient(135deg, #17153a, #0c0c18); }
+  .preview-title .anim { display: flex; flex-direction: column; align-items: center; line-height: 1; overflow: hidden; padding: 4px 0; }
+  .preview-title b { font-size: clamp(22px, 3vw, 32px); font-weight: 700; letter-spacing: -0.04em; color: #fff; animation: fx-title 2.6s var(--ease-out-soft) infinite; }
+  .preview-title b + b { color: #b7a8ff; animation-delay: 0.12s; }
+
+  .preview-transition { background: linear-gradient(135deg, #ff9f43, #b8392f); }
+  .preview-transition .anim { position: absolute; inset: 0; background: linear-gradient(135deg, #36d1dc, #2b4bd8); clip-path: inset(0 50% 0 0); animation: fx-wipe 2.8s var(--ease-out-soft) infinite; }
+
+  .preview-effect { background: radial-gradient(circle at 70% 30%, #ffd27a, transparent 40%), linear-gradient(180deg, #3a6ea5 0%, #e08b5b 70%, #3b2a2a 100%); }
+  .preview-effect .anim {
+    position: absolute; top: 0; bottom: 0; right: 0; width: 50%;
+    backdrop-filter: sepia(0.55) contrast(1.3) saturate(0.75);
+    border-left: 1px solid rgb(255 255 255 / 0.7);
+    animation: fx-grade 3s var(--ease-out-soft) infinite;
+  }
+
+  .preview-lower { place-items: end start; padding: 0 0 14% 8%; background: radial-gradient(circle at 70% 30%, #2a7d74, transparent 60%), linear-gradient(135deg, #0f2a2a, #0b0f12); }
+  .preview-lower .anim { display: flex; flex-direction: column; padding-left: 10px; border-left: 3px solid #30d158; animation: fx-lower 2.6s var(--ease-out-soft) infinite; }
+  .preview-lower b { color: #fff; font-size: 15px; font-weight: 600; }
+  .preview-lower i { color: rgb(255 255 255 / 0.7); font-size: 11px; font-style: normal; }
+
+  /* Page asset : aperçu agrandi dans le hero, vignettes du contenu */
+  .asset-hero .asset-thumb { aspect-ratio: 16 / 9; }
+  .asset-hero .preview-title b { font-size: clamp(32px, 6vw, 64px); }
+  .asset-items .asset-thumb { aspect-ratio: 16 / 9; border-radius: 12px; }
+  .asset-items .preview-title b { font-size: 18px; }
+  .asset-hero .asset-thumb[data-cover] { aspect-ratio: 16 / 10; }
+  /* « +X » : éléments du pack non affichés */
+  .asset-more {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    background: rgb(0 0 0 / 0.6); backdrop-filter: blur(6px);
+    color: #fff; font-size: clamp(22px, 2.6vw, 30px); font-weight: 600; letter-spacing: -0.02em;
+  }
+}
+
+@keyframes fx-title {
+  0%, 45% { transform: none; opacity: 1; }
+  55% { transform: translateY(-60%); opacity: 0; }
+  56% { transform: translateY(60%); opacity: 0; }
+  70%, 100% { transform: none; opacity: 1; }
+}
+@keyframes fx-wipe {
+  0% { clip-path: inset(0 50% 0 0); }
+  25%, 45% { clip-path: inset(0 0 0 0); }
+  75% { clip-path: inset(0 100% 0 0); }
+  100% { clip-path: inset(0 50% 0 0); }
+}
+@keyframes fx-grade { 0%, 100% { width: 50%; } 35% { width: 100%; } 70% { width: 0%; } }
+@keyframes fx-lower {
+  0%, 45% { transform: none; opacity: 1; }
+  58%, 70% { transform: translateX(-20px); opacity: 0; }
+  85%, 100% { transform: none; opacity: 1; }
+}
+
+/* Témoignage */
+@layer components {
+  .quote { font-size: 28px; line-height: 1.25; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+  @media (width >= 66.75rem) { .quote { font-size: 40px; } }
+}
+
+/* ---------- Pages produit et assets ---------- */
+@layer components {
+  /* Titre hero en dégradé vers la couleur produit */
+  .gradient-text {
+    background: linear-gradient(100deg, var(--fg) 30%, var(--product-accent));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+
+  /* Icône d'application provisoire, teintée par la couleur produit */
+  .app-icon {
+    width: 72px; height: 72px; border-radius: 18px; flex-shrink: 0;
+    background: linear-gradient(145deg, color-mix(in srgb, var(--product-accent) 80%, #fff), var(--product-accent) 60%, color-mix(in srgb, var(--product-accent) 60%, #000));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), 0 8px 24px -8px var(--product-accent);
+  }
+  /* Icône fournie : sa forme et ses coins transparents sont dans l'image, pas de fond ni d'arrondi */
+  .app-icon-image { width: 72px; height: 72px; flex-shrink: 0; border-radius: 0 !important; }
+
+  /* Pastilles de filtre (catalogue d'assets) */
+  .filter-pill {
+    padding: 8px 18px; border-radius: 999px; font-size: 14px; font-weight: 500;
+    border: 1px solid rgb(255 255 255 / 0.25); color: var(--fg);
+    transition: background-color 200ms, color 200ms, border-color 200ms;
+  }
+  .filter-pill:hover { border-color: rgb(255 255 255 / 0.6); }
+  .filter-pill[aria-current] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+
+  /* Bloc fonctionnalité : texte + visuel, en alternance sur desktop */
+  .feature-block { display: grid; gap: 32px; align-items: center; }
+  @media (width >= 66.75rem) {
+    .feature-block { grid-template-columns: 1fr 1.4fr; gap: 64px; }
+    .feature-block.reverse { grid-template-columns: 1.4fr 1fr; }
+    .feature-block.reverse > :first-child { order: 2; }
+  }
+
+}
+
+/* ---------- Maquette d'interface Final Cut Pro (décorative, en attendant les vraies captures) ---------- */
+@layer components {
+  .fcp, .ba {
+    --clip-video: #3d6fd9; --clip-audio: #2f9e6b; --clip-title: #8a5cf6; --clip-fx: var(--product-accent);
+  }
+  .fcp {
+    border-radius: var(--radius-media); background: #1b1b1d; border: 1px solid rgb(255 255 255 / 0.08);
+    box-shadow: 0 40px 80px -20px rgb(0 0 0 / 0.6); overflow: hidden; text-align: left; font-size: 10px; color: #8e8e93;
+  }
+  .fcp-bar { display: flex; gap: 6px; padding: 10px 12px; background: #2a2a2c; }
+  .fcp-bar span { width: 10px; height: 10px; border-radius: 50%; }
+  .fcp-bar span:nth-child(1) { background: #ff5f57; }
+  .fcp-bar span:nth-child(2) { background: #febc2e; }
+  .fcp-bar span:nth-child(3) { background: #28c840; }
+  .fcp-top { display: grid; grid-template-columns: 1fr; gap: 1px; background: #000; }
+  .fcp-browser { display: none; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 10px; background: #1b1b1d; align-content: start; }
+  .fcp-browser i { aspect-ratio: 16 / 10; border-radius: 3px; background: linear-gradient(135deg, #3a3a3d, #252527); }
+  .fcp-browser i:nth-child(3n + 1) { background: linear-gradient(135deg, #3b4a63, #23293a); }
+  .fcp-browser i:nth-child(4) { outline: 2px solid #f5c400; }
+  .fcp-viewer { display: grid; place-items: center; padding: 16px; background: #1b1b1d; }
+  .fcp-frame {
+    width: 100%; max-width: 520px; aspect-ratio: 16 / 9; border-radius: 2px;
+    background:
+      radial-gradient(circle at 70% 35%, color-mix(in srgb, var(--product-accent) 70%, #fff) 0 6%, transparent 30%),
+      linear-gradient(160deg, #1d2b44 0%, #3b2a4a 55%, #4a2b22 100%);
+  }
+  .fcp-plugin { display: none; padding: 10px; background: #1b1b1d; gap: 8px; flex-direction: column; }
+  .fcp-plugin b { color: #e5e5ea; font-weight: 600; font-size: 11px; }
+  .fcp-plugin .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .fcp-plugin .slider { flex: 1; max-width: 60%; height: 3px; border-radius: 2px; background: #3a3a3d; position: relative; }
+  .fcp-plugin .slider::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--v, 50%); background: var(--clip-fx); border-radius: 2px; }
+  .fcp-timeline { position: relative; padding: 8px 0 12px; background: #161618; border-top: 1px solid #000; overflow: hidden; }
+  .fcp-ruler { height: 14px; margin-bottom: 6px; background: repeating-linear-gradient(90deg, #3a3a3d 0 1px, transparent 1px 40px); opacity: 0.8; }
+  .fcp-track { position: relative; height: 22px; margin-bottom: 4px; }
+  .fcp-track.tall { height: 34px; }
+  .fcp-track i { position: absolute; top: 0; bottom: 0; border-radius: 4px; border: 1px solid rgb(255 255 255 / 0.18); }
+  .fcp-track.v i { background: var(--clip-video); }
+  .fcp-track.a i { background: var(--clip-audio); height: 60%; top: 20%; }
+  .fcp-track.t i { background: var(--clip-title); }
+  .fcp-track.fx i { background: var(--clip-fx); }
+  .fcp-playhead { position: absolute; top: 0; bottom: 0; left: 38%; width: 1px; background: #ff3b30; animation: fcp-playhead 14s linear infinite alternate; }
+  .fcp-playhead::before { content: ""; position: absolute; top: 0; left: -4px; width: 9px; height: 9px; background: #ff3b30; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+  @media (width >= 45.875rem) {
+    .fcp-top { grid-template-columns: 1fr 2fr; }
+    .fcp-top.with-plugin { grid-template-columns: 1fr 2fr 1fr; }
+    .fcp-browser { display: grid; }
+    .fcp-plugin { display: flex; }
+  }
+
+  /* Avant / après : "après" révélé à gauche de la poignée (--pos) */
+  .ba { position: relative; border-radius: var(--radius-media); overflow: hidden; background: #161618; user-select: none; touch-action: pan-y; }
+  .ba-pane { padding: 24px 16px 16px; }
+  .ba-pane.after { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos, 50%)) 0 0); background: #1b1b1d; }
+  .ba-label { position: absolute; top: 12px; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: rgb(0 0 0 / 0.5); color: #f5f5f7; }
+  .ba-pane.before .ba-label { right: 12px; }
+  .ba-pane.after .ba-label { left: 12px; }
+  .ba-pane .fcp-timeline { background: transparent; border: 0; padding-top: 24px; }
+  .ba-handle { position: absolute; top: 0; bottom: 0; left: var(--pos, 50%); width: 2px; background: #fff; pointer-events: none; }
+  .ba-handle::after {
+    content: "‹ ›"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 36px; height: 36px; border-radius: 50%; background: #fff; color: #000;
+    display: grid; place-items: center; font-size: 14px; font-weight: 600;
+  }
+  .ba input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; }
+  .ba:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+}
+@keyframes fcp-playhead { from { left: 22%; } to { left: 74%; } }
+
+/* ---------- Apparition au scroll (composant Reveal) ---------- */
+@layer components {
+  .reveal { transition: opacity 600ms var(--ease-out-soft), transform 600ms var(--ease-out-soft); }
+  .reveal[data-hidden] { opacity: 0; transform: translateY(16px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  .reveal[data-hidden] { opacity: 1; transform: none; }
 }

@@ -1,0 +1,58 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getFormatter, getTranslations } from "next-intl/server";
+import { site } from "@/config/site";
+
+const DOCS = ["terms", "privacy", "refunds", "notice"] as const;
+type Doc = (typeof DOCS)[number];
+const isDoc = (value: string): value is Doc => (DOCS as readonly string[]).includes(value);
+
+export function generateStaticParams() {
+  return DOCS.map((doc) => ({ doc }));
+}
+
+/**
+ * Route bloquante : toute la page dépend du document, la coquille partagée serait vide.
+ * Pages pré-rendues au build (generateStaticParams), la réponse serveur reste rapide.
+ */
+export const instant = false;
+
+export async function generateMetadata({ params }: PageProps<"/[locale]/legal/[doc]">): Promise<Metadata> {
+  const { doc } = await params;
+  if (!isDoc(doc)) return {};
+  const t = await getTranslations("Legal");
+  return { title: `${t(`docs.${doc}.title`)} — ${site.name}`, description: t(`docs.${doc}.seoDescription`) };
+}
+
+/**
+ * Gabarit unique des pages légales (colonne de 680 px).
+ * TODO : remplacer les brouillons de messages/{en,fr}.json (Legal.docs) par les textes définitifs.
+ */
+export default async function LegalPage({ params }: PageProps<"/[locale]/legal/[doc]">) {
+  const { doc } = await params;
+  if (!isDoc(doc)) notFound();
+
+  const t = await getTranslations("Legal");
+  const format = await getFormatter();
+  const sections = t.raw(`docs.${doc}.sections`) as { title: string; text: string }[];
+
+  return (
+    <article className="section-y">
+      <div className="wrap max-w-[calc(680px+2*var(--gutter))]">
+        <h1 className="type-h2">{t(`docs.${doc}.title`)}</h1>
+        <p className="mt-4 text-sm text-fg-muted">
+          {t("updated", { date: format.dateTime(new Date(site.legalUpdated), { dateStyle: "long" }) })}
+        </p>
+        <p className="mt-8 rounded-2xl bg-bg-subtle px-5 py-4 text-sm text-fg-muted">{t("draftNotice")}</p>
+        <div className="mt-12 space-y-10">
+          {sections.map((section) => (
+            <section key={section.title}>
+              <h2 className="mb-3 text-[21px] font-semibold tracking-tight">{section.title}</h2>
+              <p className="text-fg-muted">{section.text}</p>
+            </section>
+          ))}
+        </div>
+      </div>
+    </article>
+  );
+}

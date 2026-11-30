@@ -1,0 +1,276 @@
+import type { CSSProperties } from "react";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getLocale, getTranslations } from "next-intl/server";
+import { BuyButton } from "@/components/commerce/BuyButton";
+import { buyLabel, licenseTerms } from "@/components/commerce/labels";
+import { ProductSubnav } from "@/components/layout/ProductSubnav";
+import { Section } from "@/components/layout/Section";
+import { BeforeAfter, BenefitStats } from "@/components/marketing/BeforeAfter";
+import { Faq } from "@/components/marketing/Faq";
+import { FcpMockup } from "@/components/marketing/FcpMockup";
+import { FeatureBlock } from "@/components/marketing/FeatureBlock";
+import { FeatureVisual } from "@/components/marketing/FeatureVisual";
+import { FinalCta } from "@/components/marketing/FinalCta";
+import { Hero } from "@/components/marketing/Hero";
+import { SectionHeading } from "@/components/marketing/SectionHeading";
+import { SpecsTable } from "@/components/marketing/SpecsTable";
+import { Steps } from "@/components/marketing/Steps";
+import { Tiles } from "@/components/marketing/Tiles";
+import { BadgeList } from "@/components/ui/Badge";
+import { LoopVideo } from "@/components/ui/LoopVideo";
+import { MediaPlaceholder } from "@/components/ui/MediaPlaceholder";
+import { Reveal } from "@/components/ui/Reveal";
+import { AppIcon } from "@/components/ui/StatusIcons";
+import { formatPrice, getPlugin, getPlugins, macosName, mainLicense, majorVersion, paidLicenses, requirementBadges, staticSlugs, trialLicense } from "@/data/catalog";
+import { getLocaleContent } from "@/data/content";
+import { extensionIcon, mediaHref } from "@/lib/media";
+
+export async function generateStaticParams() {
+  return staticSlugs(await getPlugins());
+}
+
+/**
+ * Route bloquante : toute la page dépend du slug, la coquille partagée serait vide.
+ * Pages pré-rendues au build (generateStaticParams), la réponse serveur reste rapide.
+ */
+export const instant = false;
+
+export async function generateMetadata({ params }: PageProps<"/[locale]/extensions/[slug]">): Promise<Metadata> {
+  const product = await getPlugin((await params).slug);
+  if (!product) return {};
+  const { seo } = await getLocaleContent(product);
+  return { title: seo.title, description: seo.description };
+}
+
+/** Page produit immersive (structure-design.md § 3.3). Sections 2, 3, 5 et 6 optionnelles. */
+export default async function ProductPage({ params }: PageProps<"/[locale]/extensions/[slug]">) {
+  const product = await getPlugin((await params).slug);
+  if (!product) notFound();
+
+  const content = await getLocaleContent(product);
+  const t = await getTranslations("Product");
+  const c = await getTranslations("Common");
+  const locale = await getLocale();
+
+  // Licence par défaut (hero, sous-nav) = la moins chère hors essai ; le CTA final les liste toutes.
+  const main = mainLicense(product);
+  const paid = paidLicenses(product);
+  const trial = trialLicense(product);
+  const price = main && formatPrice(main, locale);
+  const heroLabel = !main ? c("buy") : paid.length > 1 && main.price > 0 ? t("buyFromPrice", { price: price! }) : buyLabel(main, c, locale);
+  const lifetime = main?.life_duration_days == null;
+  const req = product.requirements;
+  const accent = { "--product-accent": product.accent } as CSSProperties;
+
+  const specs = [
+    { label: t("spec.fcp"), value: t("spec.fcpValue", { version: req.fcp }) },
+    { label: t("spec.macos"), value: t("spec.macosValue", { version: req.macos, name: macosName(req.macos) }).replace("  ", " ") },
+    { label: t("spec.processor"), value: t("spec.appleSilicon") },
+    {
+      label: t("spec.license"),
+      value:
+        paid.length === 1 ? (
+          licenseTerms(paid[0], t)
+        ) : (
+          <ul className="space-y-1">
+            {paid.map((l) => (
+              <li key={l.paddle_price_id}>{t("spec.licenseOption", { name: l.name, price: formatPrice(l, locale), terms: licenseTerms(l, t) })}</li>
+            ))}
+          </ul>
+        ),
+    },
+    ...(trial?.life_duration_days ? [{ label: t("spec.trial"), value: t("spec.trialValue", { days: trial.life_duration_days }) }] : []),
+    { label: t("spec.updates"), value: t("spec.updatesValue", { major: majorVersion(product.version.label) }) },
+    { label: t("spec.version"), value: product.version.label },
+  ];
+
+  return (
+    <div style={accent}>
+      {/* 0. Sous-navigation collante */}
+      <ProductSubnav
+        name={product.name}
+        label={t("subnavLabel")}
+        links={[
+          { href: "#overview", label: t("overview") },
+          { href: "#features", label: t("features") },
+          { href: "#specs", label: t("specs") },
+          { href: "#faq", label: t("faq") },
+        ]}
+        action={
+          <BuyButton priceId={main?.paddle_price_id} size="sm">
+            {c("buy")}
+          </BuyButton>
+        }
+      />
+
+      {/* 1. Hero produit */}
+      <div id="overview">
+        <Hero
+          full
+          accent={product.accent}
+          before={<AppIcon src={extensionIcon(product)} />}
+          eyebrow={product.name}
+          title={content.heroTitle}
+          titleClassName="gradient-text"
+          lead={content.summary}
+          actions={
+            <>
+              <BuyButton priceId={main?.paddle_price_id}>{heroLabel}</BuyButton>
+              <a href="#demo" className="link-chevron">
+                {c("watchDemo")}
+              </a>
+            </>
+          }
+          note={lifetime ? c("oneTimeLifetime") : undefined}
+          badges={<BadgeList items={[...requirementBadges(req), ...(req.appleSilicon ? ["Apple silicon"] : [])]} />}
+          media={
+            <Reveal className={product.media?.heroVideo ? "mix-blend-screen" : undefined}>
+              {/* Mode screen sur le Reveal : son opacité/transform crée un contexte d'empilement qui isolerait la vidéo du fond */}
+              {product.media?.heroVideo ? (
+                <LoopVideo src={mediaHref(product.media.heroVideo)} poster={product.media.poster && mediaHref(product.media.poster)} />
+              ) : (
+                <MediaPlaceholder label="Hero video" />
+              )}
+            </Reveal>
+          }
+        />
+      </div>
+
+      {/* 2. Bénéfice principal */}
+      {content.benefit && (
+        <Section tone="dark" id="demo">
+          <div className="wrap">
+            <Reveal>
+              <SectionHeading title={content.benefit.title} lead={content.benefit.text} />
+            </Reveal>
+            <Reveal className="mt-14">
+              <BeforeAfter beforeLabel={c("before")} afterLabel={c("after")} label={c("compare")} sliderLabel={c("comparePosition")} />
+            </Reveal>
+            {content.benefit.before && content.benefit.after && (
+              <Reveal>
+                <BenefitStats items={[content.benefit.before, { ...content.benefit.after, accent: true }]} />
+              </Reveal>
+            )}
+          </div>
+        </Section>
+      )}
+
+      {/* 3. Cas d'usage */}
+      {content.useCases && content.useCases.length > 0 && (
+        <Section tone="subtle">
+          <div className="wrap-wide">
+            <Reveal>
+              <SectionHeading title={t("useCasesTitle")} className="mb-14" />
+            </Reveal>
+            <Tiles items={content.useCases} />
+          </div>
+        </Section>
+      )}
+
+      {/* 4. Fonctionnalités */}
+      <Section id="features">
+        <div className="wrap-wide space-y-24">
+          {content.features.map(({ media, ...feature }, i) => (
+            <FeatureBlock key={feature.title} {...feature} reverse={i % 2 === 1} media={<FeatureVisual media={media} />} />
+          ))}
+        </div>
+      </Section>
+
+      {/* 5. Intégration Final Cut Pro */}
+      {content.integration && (
+        <Section tone="dark">
+          <div className="wrap-wide">
+            <Reveal>
+              <SectionHeading eyebrow={t("integrationEyebrow")} title={content.integration.title} lead={content.integration.text} className="mb-14" />
+            </Reveal>
+            <Reveal>
+              <FcpMockup plugin={{ name: product.name, rows: content.features.slice(0, 4).map((f) => f.eyebrow) }} />
+            </Reveal>
+            <Reveal className="wrap mt-20 px-0!">
+              <Steps items={content.integration.steps} />
+            </Reveal>
+          </div>
+        </Section>
+      )}
+
+      {/* 6. Démonstration détaillée (captures et vidéos à venir) */}
+      {content.demo && (
+        <Section tone="subtle">
+          <div className="wrap-wide">
+            <Reveal>
+              <SectionHeading title={content.demo.title ?? t("demoTitle")} className="mb-14" />
+            </Reveal>
+            <div className="grid gap-6 sm:grid-cols-2">
+              <Reveal className="sm:col-span-2">
+                <MediaPlaceholder label="Long demo video" />
+              </Reveal>
+              <Reveal>
+                <MediaPlaceholder label="Capture" />
+              </Reveal>
+              <Reveal>
+                <MediaPlaceholder label="Capture" />
+              </Reveal>
+            </div>
+          </div>
+        </Section>
+      )}
+
+      {/* 7. Spécifications */}
+      <Section id="specs">
+        <Reveal className="wrap">
+          <h2 className="type-h2 mb-10">{t("specsTitle")}</h2>
+          <SpecsTable rows={specs} />
+        </Reveal>
+      </Section>
+
+      {/* 8. FAQ */}
+      {content.faq.length > 0 && (
+        <Section tone="subtle" id="faq">
+          <Reveal className="wrap">
+            <h2 className="type-h2 mb-10">{t("faqTitle")}</h2>
+            <Faq items={content.faq} />
+          </Reveal>
+        </Section>
+      )}
+
+      {/* 9. CTA final : toutes les licences, et seul endroit avec le bouton d'essai */}
+      <FinalCta
+        accent={product.accent}
+        before={<AppIcon src={extensionIcon(product)} />}
+        title={content.closing?.title ?? t("closingTitle")}
+        lead={content.closing?.text ?? content.summary}
+        actions={
+          <div className="flex w-full flex-col items-center gap-6">
+            {paid.length <= 1 && price && (
+              <p className="text-[21px] font-semibold tracking-tight">
+                {price}
+                <small className="block text-xs font-normal text-fg-muted">
+                  {lifetime ? `${c("oneTimeLifetime")} · ` : ""}
+                  {c("vatNote")}
+                </small>
+              </p>
+            )}
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              {paid.length === 1 && (
+                <BuyButton priceId={paid[0].paddle_price_id}>{paid[0].price > 0 ? c("buyProduct", { name: product.name }) : buyLabel(paid[0], c, locale)}</BuyButton>
+              )}
+              {paid.length > 1 &&
+                paid.map((l) => (
+                  <BuyButton key={l.paddle_price_id} priceId={l.paddle_price_id}>
+                    {t("buyLicense", { name: l.name, price: formatPrice(l, locale) })}
+                  </BuyButton>
+                ))}
+              {trial && (
+                <BuyButton priceId={trial.paddle_price_id} variant="secondary">
+                  {buyLabel(trial, c, locale)}
+                </BuyButton>
+              )}
+            </div>
+            {paid.length > 1 && <p className="text-xs text-fg-muted">{c("vatNote")}</p>}
+          </div>
+        }
+      />
+    </div>
+  );
+}

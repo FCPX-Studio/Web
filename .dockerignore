@@ -1,0 +1,15 @@
+node_modules
+.next
+.git
+.github
+.env*
+design
+Tempates
+docs
+coverage
+*.tsbuildinfo
+.DS_Store
+Dockerfile
+.dockerignore
+README.md
+AGENTS.md

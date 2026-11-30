@@ -22,9 +22,9 @@ Toutes les pages sont préfixées par la langue (`/fr`, `/en`). Les segments d'U
 /[locale]/legal/privacy                 Politique de confidentialité
 /[locale]/legal/refunds                 Politique de remboursement
 /[locale]/legal/notice                  Mentions légales
-
-GET /api/download/[slug]                Redirection 302 vers le fichier (extension ou asset)
 ```
+
+Pas de route de téléchargement : les boutons pointent directement vers le fichier sur R2 (voir Téléchargement).
 
 ### Deux familles de produits
 
@@ -226,14 +226,14 @@ Page produit ──[Acheter]──▶ Paddle.Checkout.open({ priceId, locale, cu
 ### Téléchargement
 
 ```txt
-[Télécharger] ─▶ GET /api/download/[slug] ─▶ 302 ─▶ DOWNLOAD_STORAGE_BASE_URL/<slug>/<fichier>
+[Télécharger] ─▶ NEXT_PUBLIC_DOWNLOAD_URL/<version.download_path>   (https://download.fcpxstudio.shop, Cloudflare R2)
 ```
 
-Le fichier est donné par la donnée produit locale (`downloadFile`), et l'URL complète est construite côté serveur. Un slug inconnu renvoie 404.
+Le chemin vient de la version courante du produit (catalogue DataAPI, `version.download_path`). Le lien est construit par `downloadHref()` (`src/data/commerce.ts`), sans redirection ni route serveur. La base doit être identique au `DOWNLOAD_STORAGE_BASE_URL` de PaddleSync.
 
 ### Retour d'un client existant
 
-Support → « Télécharger à nouveau » → même endpoint. La clé est retrouvée dans l'e-mail de Paddle ou d'Authenticator.
+Support → « Télécharger à nouveau » → même lien, celui de la version courante. La clé est retrouvée dans l'e-mail de Paddle ou d'Authenticator.
 
 ---
 
@@ -305,31 +305,56 @@ Apparition au scroll (opacité + translation de 16 px, 600 ms, `ease-out`, une s
 
 ## 6. Composants réutilisables
 
+Implémentés aux étapes 6 et 8 (✅) et prévus pour les étapes suivantes (⏳) :
+
 ```txt
 src/components/
-  layout/     Header, MobileMenu, LocaleSwitcher, ProductSubnav, Footer, Section, Container
-  ui/         Button, Badge, Accordion, Price
-  marketing/  Hero, ValueProps, FeatureBlock, UseCaseTile, VideoSection, BeforeAfter,
-              WorkflowSteps, Testimonial, FinalCta
-  product/    ProductCard (large), ProductHero, CompatibilityBadges, SpecsTable,
-              InstallSteps, ProductFaq
-  commerce/   PaddleProvider (client), BuyButton (client), DownloadPanel
+  layout/     ✅ Header, NavLinks*, MobileMenu*, LocaleSwitcher*, Footer, Section, ProductSubnav
+  ui/         ✅ Button, TextLink / ChevronLabel, Badge / BadgeList / TagFree, Icon,
+                 AppIcon / CheckBadge, MediaPlaceholder, Reveal*, SearchParamSwitch*
+  marketing/  ✅ Hero, SectionHeading, FinalCta, Steps, Faq, SpecsTable, Crosslink,
+                 ValueProps, Tiles, FeatureBlock, FcpMockup, BeforeAfter*
+  product/    ✅ ProductCard + ProductGrid, ProductCards (branché au catalogue), GlassLink*
+  asset/      ✅ AssetCard + AssetGrid, AssetCards, AssetFilters* / FilteredAssetGrid*,
+                 AssetDownloadButton (isolé pour un futur formulaire e-mail)
+  commerce/   ✅ DownloadPanel, BuyButton* (inactif tant que Paddle n'est pas branché)
+              ⏳ PaddleProvider*, ouverture du checkout (étapes 9-10)
+src/lib/cx.ts utilitaire de classes
 ```
 
-Seuls `PaddleProvider`, `BuyButton`, `MobileMenu`, `LocaleSwitcher`, `Accordion` et `BeforeAfter` sont des composants client. Tout le reste est rendu côté serveur.
+`*` = composant client. Tout le reste est rendu côté serveur.
+
+Conventions :
+- **Tokens** dans [src/app/globals.css](../src/app/globals.css) : couleurs exposées à Tailwind (`bg-bg`, `text-fg-muted`, `bg-accent`, `text-product`…), points d'arrêt `sm` = 734 px et `lg` = 1068 px, utilitaires `type-display`, `type-h2`, `type-h3`, `type-eyebrow`, `type-lead`, `wrap`, `wrap-wide`, `section-y`.
+- **Surfaces** : `.surface-dark` / `.surface-subtle` (ou `<Section tone="dark|subtle">`).
+- **Couleur produit** : variable `--product-accent` posée sur la carte ou la section.
+- **Effets complexes** (carte « verre », aperçus d'assets, apparition au scroll) en CSS dans `globals.css`, pas en classes Tailwind.
+- **Liens** : toujours `Link` de `@/i18n/navigation` (préfixe de langue automatique).
 shadcn/ui n'est **pas** nécessaire : les rares composants interactifs (accordéon, menu) se font avec `<details>` ou quelques lignes de code, ce qui évite une dépendance et un style « générique ».
 
 ---
 
 ## 7. Données produit
 
-Les données sont locales, dans le dépôt, sans modification de la BDD :
+Les données sont locales, dans le dépôt, sans modification de la BDD. Implémenté à l'étape 7 :
 
 ```txt
-src/data/products.ts            données techniques communes (slug, ids, prix, version, fichier, compat)
-content/products/<slug>.fr.mdx  contenu marketing traduit
-content/products/<slug>.en.mdx
+src/config/site.ts               nom, adresse de contact (TODO), URL du site
+src/data/types.ts                types Product, Asset, Localized<T>, PaddleByEnvironment…
+src/data/products/<slug>.ts      une extension par fichier : données techniques + contenu FR/EN
+src/data/products/index.ts       liste des extensions
+src/data/assets.ts               assets gratuits (données + contenu FR/EN)
+src/data/asset-items.ts          contenu des packs par catégorie + vignettes (généré depuis les templates)
+src/data/catalog.ts              accès : getProducts, getFeaturedProducts, getProduct,
+                                 getAssets(type?), getFeaturedAssets, getAsset,
+                                 localized(item, locale), paddleIds(ids), priceFormat(price)
 ```
+
+Choix : du TypeScript typé plutôt que du MDX, car une page produit est faite de blocs structurés (fonctionnalités, FAQ, specs). Le typage signale tout champ manquant. Les identifiants Paddle sont déclarés par environnement (`sandbox` / `production`), car ils diffèrent entre les deux. `paddleIds()` choisit selon `NEXT_PUBLIC_PADDLE_ENVIRONMENT`.
+
+Les **assets sont réels** : 9 anciens produits FCPX Studio (sans Depth Transitions, pFixer ni Social Safe pour l'instant), couverture `public/media/assets/<slug>/cover.webp` et vignettes du contenu dans `public/media/assets/<slug>/items/` (8 premières par catégorie, la dernière avec « +X »), effets sonores fournis dans `sounds`, fichiers .zip hébergés sur `https://fcpxstudio.marinnagy.com/resources/products/` (= `DOWNLOAD_STORAGE_BASE_URL` pour ces fichiers). Catégories : titres, transitions, effets, LUT ; l'installation affichée dépend de `install.kind` (installeur, LUT, dossier Motion, Custom Overlays). Les **extensions restent fictives** (6, dont Trim Assist complète comme modèle) ; les valeurs à renseigner sont marquées `TODO`. Icône d'application d'une extension : toujours `public/media/extensions/<slug>/app-icon.webp` (carré 1024×1024, coins transparents), activée par `icon: true` dans son fichier de `src/data/products/` ; sinon icône provisoire teintée par `accent`.
+
+Format d'origine envisagé, conservé pour référence :
 
 ```ts
 {
@@ -361,9 +386,9 @@ content/products/<slug>.en.mdx
 | 1 | Langue par défaut | ✅ `en` (le navigateur détermine la redirection depuis `/`) |
 | 2 | Slugs d'URL non traduits | ✅ Validé |
 | 3 | Confirmation par produit (`/extensions/[slug]/merci`) | ✅ Validé |
-| 4 | Contact : e-mail seul ou formulaire | ⏳ En discussion |
+| 4 | Contact : e-mail seul ou formulaire | ✅ E-mail seul (lien `mailto:`), adresse dans `src/config/site.ts` |
 | 5 | Nom | ✅ « FCPX Studio », avec la mention de marque Apple dans le footer |
 | 6 | Contenus produit | ⏳ Pas encore disponibles : la maquette utilise des produits fictifs |
-| 7 | Assets gratuits : téléchargement direct ou contre une adresse e-mail | ⏳ À décider (la maquette : direct) |
+| 7 | Assets gratuits : téléchargement direct ou contre une adresse e-mail | ⏳ Pas encore décidé. Par défaut : téléchargement direct ; le bouton est isolé pour pouvoir ajouter un formulaire e-mail sans toucher au reste |
 
 Maquette HTML/CSS de travail : [design/](../design/).

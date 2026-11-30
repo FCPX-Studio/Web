@@ -4,33 +4,458 @@
     "description": "Extensions built to speed up your editing in Final Cut Pro."
   },
   "Nav": {
+    "main": "Main",
+    "homeAria": "FCPX Studio — Home",
+    "home": "Home",
     "extensions": "Extensions",
-    "support": "Support",
+    "assets": "Assets",
     "contact": "Contact",
+    "menu": "Menu",
     "language": "Language"
   },
   "Common": {
     "buy": "Buy",
+    "buyProduct": "Buy {name}",
+    "startTrial": "Start free trial",
+    "getFree": "Get it free",
+    "buyPrice": "Buy — {price}",
+    "fromPrice": "From {price}",
     "download": "Download",
+    "free": "Free",
     "version": "Version",
     "features": "Features",
     "documentation": "Documentation",
     "faq": "FAQ",
     "contact": "Contact",
-    "securePayment": "Secure payment",
     "learnMore": "Learn more",
-    "compatibility": "Compatibility"
+    "watchDemo": "Watch the demo",
+    "compatibility": "Compatibility",
+    "oneTimeLifetime": "One-time purchase · Lifetime access",
+    "seeAllExtensions": "See all extensions",
+    "browseAllAssets": "Browse all assets",
+    "exploreExtensions": "Explore the extensions",
+    "before": "Before",
+    "after": "After",
+    "compare": "Before and after comparison",
+    "comparePosition": "Comparison position",
+    "vatNote": "VAT calculated at checkout",
+    "needHelp": "Need help?",
+    "visitSupport": "Visit Support",
+    "backHome": "Back to home",
+    "releaseNotes": "Release notes"
   },
   "Home": {
-    "heroTitle": "Edit faster.",
-    "heroSubtitle": "Final Cut Pro extensions built to automate repetitive tasks and keep your focus on the edit.",
-    "heroCta": "Explore the extensions"
-  },
-  "Checkout": {
-    "thankYou": "Thank you for your purchase"
+    "heroEyebrow": "Extensions for Final Cut Pro",
+    "heroTitle": "Edit faster. Create with more freedom.",
+    "heroSubtitle": "Professional extensions that automate repetitive tasks and keep your focus on the story.",
+    "extensionsTitle": "Final Cut Pro extensions.",
+    "assetsEyebrow": "Free assets",
+    "assetsTitle": "Free motion templates.",
+    "assetsLead": "Titles, transitions, effects and LUTs ready to drop on your timeline. Free, forever.",
+    "finalTitle": "Spend your time on the story.",
+    "finalLead": "Find the extension that fits your workflow.",
+    "discover": "Discover {name}",
+    "valuesTitle": "Tools built for the way you edit.",
+    "valuesLead": "Fewer clicks, fewer menus, more time on the timeline. Every extension is designed to disappear into your workflow.",
+    "values": {
+      "creativity": {
+        "title": "Creativity",
+        "text": "Explore new looks and ideas freely, without the tools getting in your way."
+      },
+      "simplicity": {
+        "title": "Simplicity",
+        "text": "Built for editors, not for complex menus. Productive in minutes."
+      },
+      "reliability": {
+        "title": "Reliability",
+        "text": "Tested on real projects, updated with every Final Cut Pro release."
+      },
+      "integration": {
+        "title": "Native integration",
+        "text": "Lives inside Final Cut Pro, right where you already work."
+      }
+    },
+    "workflowTitle": "From raw footage to first cut.",
+    "workflowLead": "Drag the handle to compare a manual rough cut with the same timeline after one pass.",
+    "workflowSteps": [
+      {
+        "title": "Select your clips",
+        "text": "Pick a project or an event, nothing to export or prepare."
+      },
+      {
+        "title": "Run the extension",
+        "text": "One click from the Final Cut Pro interface. Adjust only what you need."
+      },
+      {
+        "title": "Keep editing",
+        "text": "The result lands on your timeline, fully editable, ready for your touch."
+      }
+    ],
+    "nativeEyebrow": "Built for Final Cut Pro",
+    "nativeTitle": "Feels native. Because it is.",
+    "nativeLead": "Installed in one step, optimized for Apple silicon, and kept up to date with every release of Final Cut Pro and macOS.",
+    "nativeBadges": {
+      "appleSilicon": "Apple silicon",
+      "lifetime": "Lifetime access"
+    },
+    "testimonial": {
+      "quote": "I used to spend my first morning on every documentary just cleaning up interviews. Now it’s my first coffee.",
+      "author": "Filip — Documentary editor"
+    }
   },
   "Footer": {
-    "rights": "All rights reserved.",
-    "trademark": "Final Cut Pro and macOS are trademarks of Apple Inc. FCPX Studio is not affiliated with Apple."
+    "extensions": "Extensions",
+    "allExtensions": "All extensions",
+    "assets": "Free assets",
+    "titles": "Titles",
+    "transitions": "Transitions",
+    "effects": "Effects",
+    "allAssets": "All assets",
+    "support": "Support",
+    "installation": "Installation",
+    "activate": "Activate a license",
+    "downloads": "Downloads",
+    "faq": "FAQ",
+    "company": "Company",
+    "contact": "Contact",
+    "legalNotice": "Legal notice",
+    "terms": "Terms of sale",
+    "privacy": "Privacy",
+    "refunds": "Refunds",
+    "rights": "© {year} FCPX Studio. All rights reserved.",
+    "trademark": "Final Cut Pro and macOS are trademarks of Apple Inc. FCPX Studio is not affiliated with Apple.",
+    "luts": "LUTs"
+  },
+  "Assets": {
+    "types": {
+      "title": "Titles",
+      "transition": "Transitions",
+      "effect": "Effects",
+      "lut": "LUTs"
+    },
+    "count": {
+      "title": "{count, plural, one {# title} other {# titles}}",
+      "transition": "{count, plural, one {# transition} other {# transitions}}",
+      "effect": "{count, plural, one {# effect} other {# effects}}",
+      "lut": "{count, plural, one {# LUT} other {# LUTs}}",
+      "overlay": "{count, plural, one {# overlay} other {# overlays}}"
+    }
+  },
+  "Extensions": {
+    "seoTitle": "Final Cut Pro extensions — FCPX Studio",
+    "seoDescription": "Professional extensions that automate the tedious parts of editing in Final Cut Pro. One-time purchase, lifetime access.",
+    "eyebrow": "Extensions",
+    "title": "Final Cut Pro extensions.",
+    "lead": "Professional tools that automate the tedious parts of editing, built to feel native in Final Cut Pro. One-time purchase, lifetime access.",
+    "crosslinkTitle": "Looking for free templates?",
+    "crosslinkText": "Titles, transitions, effects and LUTs, free for every project."
+  },
+  "AssetsPage": {
+    "seoTitle": "Free Final Cut Pro templates — FCPX Studio",
+    "seoDescription": "Free titles, transitions and effects for Final Cut Pro. Free for personal and commercial projects.",
+    "eyebrow": "Free assets",
+    "title": "Free motion templates.",
+    "lead": "Titles, transitions, effects and LUTs ready to drop on your timeline. Free for personal and commercial projects.",
+    "filterLabel": "Filter by type",
+    "all": "All",
+    "empty": "No assets of this type yet.",
+    "crosslinkTitle": "Need more than a template?",
+    "crosslinkText": "Professional extensions that automate the tedious parts of editing."
+  },
+  "Product": {
+    "subnavLabel": "Product",
+    "overview": "Overview",
+    "features": "Features",
+    "specs": "Specs",
+    "faq": "FAQ",
+    "buyFromPrice": "Buy — from {price}",
+    "buyLicense": "{name} — {price}",
+    "useCasesTitle": "Made for the way you work.",
+    "integrationEyebrow": "Integration",
+    "demoTitle": "See it on a real project.",
+    "specsTitle": "Specifications",
+    "faqTitle": "Questions",
+    "closingTitle": "Ready when you are.",
+    "spec": {
+      "fcp": "Final Cut Pro",
+      "fcpValue": "{version} or later",
+      "macos": "macOS",
+      "macosValue": "{version} {name} or later",
+      "processor": "Processor",
+      "appleSilicon": "Apple silicon",
+      "intel": "Intel",
+      "license": "License",
+      "licenseValue": "Lifetime access",
+      "licenseTimedValue": "{days}-day license",
+      "licenseOption": "{name} ({price}): {terms}",
+      "trial": "Free trial",
+      "trialValue": "{days} days, all features included",
+      "updates": "Updates",
+      "updatesValue": "Free updates for version {major}.x",
+      "version": "Current version"
+    }
+  },
+  "Asset": {
+    "eyebrow": "Free · {type}",
+    "seeIncluded": "See what’s included",
+    "noLicense": "No license needed",
+    "includedTitle": "What’s included.",
+    "installTitle": "Ready in a minute.",
+    "download": {
+      "title": "Download",
+      "text": "Get it free at checkout with your email, then download the .zip. No account, no license key."
+    },
+    "install": {
+      "installer": [
+        {
+          "title": "Run the installer",
+          "text": "Close Final Cut Pro, unzip the pack and open the Installer included."
+        },
+        {
+          "title": "Use",
+          "text": "Find {name} in the {browser} of Final Cut Pro."
+        }
+      ],
+      "lut": [
+        {
+          "title": "Run the installer",
+          "text": "Open the LUTs Installer for Mac or Windows included in the pack."
+        },
+        {
+          "title": "Use",
+          "text": "In Final Cut Pro, apply the Custom LUT effect to a clip and choose a LUT."
+        }
+      ],
+      "motion-effects": [
+        {
+          "title": "Install",
+          "text": "Close Final Cut Pro and move the {name} folder into Movies › Motion Templates › Effects."
+        },
+        {
+          "title": "Use",
+          "text": "Apply it from the Effects browser, then adjust it in the Inspector."
+        }
+      ],
+      "custom-overlay": [
+        {
+          "title": "Install",
+          "text": "Copy the .png files — not the folder — into ~/Library/Application Support/ProApps/Custom Overlays."
+        },
+        {
+          "title": "Use",
+          "text": "In the viewer, open View › Show Custom Overlay and choose a guide."
+        }
+      ]
+    },
+    "browser": {
+      "title": "Titles browser",
+      "transition": "Transitions browser",
+      "effect": "Effects browser"
+    },
+    "detailsTitle": "Details",
+    "size": "Download size",
+    "installation": "Installation",
+    "installationValue": {
+      "installer": "Installer included (automatic)",
+      "lut": "Installers for Mac and Windows",
+      "motion-effects": "Manual, one folder to copy",
+      "custom-overlay": "Manual, files to copy"
+    },
+    "license": "License",
+    "licenseValue": "Royalty-free for personal and commercial projects. Redistribution is not allowed.",
+    "moreEyebrow": "Want to go further?",
+    "moreTitle": "Professional extensions for Final Cut Pro.",
+    "hoverHint": "Hover an item to preview it.",
+    "resolution": "Resolution",
+    "soundsTitle": "Sound effects included",
+    "soundsCount": "{count, plural, one {# sound effect} other {# sound effects}}",
+    "soundsUnit": "{count, plural, one {sound effect} other {sound effects}}",
+    "more": "{count} more"
+  },
+  "Order": {
+    "seoTitle": "Your order",
+    "title": "Thank you for your order.",
+    "loadingLead": "Getting your licenses ready…",
+    "keysLead": "Your license keys and downloads are ready below. Keep your keys somewhere safe.",
+    "downloadsLead": "Your downloads are ready below.",
+    "emailLead": "Your license keys are on their way to your inbox. You can download any product from its page at any time.",
+    "forbiddenTitle": "This order can’t be shown here.",
+    "orderNumber": "Order {txn}",
+    "key": "License key",
+    "keyNumbered": "License key {index}",
+    "copy": "Copy",
+    "copied": "Copied",
+    "seats": "{seats, plural, one {# Mac} other {# Macs}}",
+    "expires": "Expires {date}",
+    "lifetime": "Never expires",
+    "trial": "{days}-day free trial. No key needed: start the trial from the installer.",
+    "trialNoDays": "Free trial. No key needed: start the trial from the installer.",
+    "notDelivered": "This license wasn’t delivered. Contact support if this is unexpected.",
+    "installGuide": "Installation steps",
+    "steps": {
+      "install": {
+        "title": "Open the installer",
+        "text": "Download the file above, double-click it and follow the steps."
+      },
+      "launch": {
+        "title": "Launch Final Cut Pro",
+        "text": "{name} appears in the Effects browser."
+      },
+      "activate": {
+        "title": "Enter your key",
+        "text": "Paste the license key shown above to activate. It’s also in your email."
+      },
+      "trial": {
+        "title": "Start your trial",
+        "text": "Choose “Start trial” when the plugin asks for a license. No key needed."
+      }
+    }
+  },
+  "Support": {
+    "seoTitle": "Support — FCPX Studio",
+    "seoDescription": "Install, activate and download FCPX Studio extensions for Final Cut Pro.",
+    "eyebrow": "Support",
+    "title": "How can we help?",
+    "lead": "Installation, activation and downloads for every FCPX Studio extension.",
+    "nav": {
+      "installation": "Installation",
+      "activation": "Activate a license",
+      "transfer": "Move to another Mac",
+      "downloads": "Downloads",
+      "faq": "FAQ"
+    },
+    "installationTitle": "Installation",
+    "installationSteps": [
+      {
+        "title": "Download",
+        "text": "Get the installer from your confirmation email or from the Downloads section below."
+      },
+      {
+        "title": "Open the .pkg",
+        "text": "Double-click the file and follow the steps. Close Final Cut Pro first."
+      },
+      {
+        "title": "Launch Final Cut Pro",
+        "text": "The extension appears in the Effects browser, ready to use."
+      }
+    ],
+    "activationTitle": "Activate a license",
+    "activationText": "Your license key is sent by email right after your purchase or trial. Open the extension in Final Cut Pro, paste the key and click Activate. An internet connection is needed for activation.",
+    "transferTitle": "Move a license to another Mac",
+    "transferText": "Each license includes a set number of Macs. To move an activation, open the extension on the old Mac and choose Deactivate, then activate it on the new one with the same key.",
+    "downloadsTitle": "Downloads",
+    "downloadsLead": "Download the latest version of any extension. Your license key stays the same.",
+    "faqTitle": "Frequently asked questions",
+    "faq": [
+      {
+        "question": "I can’t find my license key.",
+        "answer": "Look for the email sent right after your order, and check your spam folder. If you still can’t find it, contact us with the email address used for the purchase."
+      },
+      {
+        "question": "Are updates free?",
+        "answer": "Yes. Updates within the same major version are free. Download the latest version from this page and install it over the previous one."
+      },
+      {
+        "question": "How do I get an invoice?",
+        "answer": "Payments are processed by Paddle, which sends your receipt by email. You can also request an invoice from Paddle’s buyer support."
+      }
+    ],
+    "contactTitle": "Still need help?",
+    "contactText": "Write to us and we’ll get back to you."
+  },
+  "Contact": {
+    "seoTitle": "Contact — FCPX Studio",
+    "seoDescription": "Contact FCPX Studio about an extension, a license or an order.",
+    "eyebrow": "Contact",
+    "title": "Get in touch.",
+    "lead": "Questions about an extension, a license or an order? Write to us.",
+    "responseTime": "We usually reply within two business days.",
+    "supportTitle": "Installation or activation issue?",
+    "supportText": "Most answers are already on the Support page.",
+    "paddleTitle": "Invoices and payments",
+    "paddleText": "Orders are processed by Paddle, our reseller. For receipts, refunds or payment questions, you can also contact Paddle directly.",
+    "paddleLink": "Paddle buyer support"
+  },
+  "Legal": {
+    "updated": "Last updated: {date}",
+    "draftNotice": "Draft to be completed before launch. Replace this text with the final version validated for your business.",
+    "docs": {
+      "terms": {
+        "title": "Terms of sale",
+        "seoDescription": "Terms of sale for FCPX Studio extensions.",
+        "sections": [
+          {
+            "title": "Seller",
+            "text": "Orders are processed by Paddle.com, which acts as reseller and merchant of record."
+          },
+          {
+            "title": "Products",
+            "text": "FCPX Studio sells software licenses for extensions for Final Cut Pro. A license gives lifetime access to the purchased version."
+          },
+          {
+            "title": "Price and payment",
+            "text": "Prices are shown on each product page. Taxes are calculated at checkout by Paddle."
+          },
+          {
+            "title": "Delivery",
+            "text": "The license key is sent by email and the download is available immediately after payment."
+          }
+        ]
+      },
+      "privacy": {
+        "title": "Privacy policy",
+        "seoDescription": "How FCPX Studio handles your personal data.",
+        "sections": [
+          {
+            "title": "Data we collect",
+            "text": "Payment data is handled by Paddle. FCPX Studio receives your email address and order details to deliver and manage your license."
+          },
+          {
+            "title": "Purpose",
+            "text": "Your data is used to deliver licenses, provide support and send essential product information."
+          },
+          {
+            "title": "Your rights",
+            "text": "You can request access, correction or deletion of your data by contacting us."
+          }
+        ]
+      },
+      "refunds": {
+        "title": "Refund policy",
+        "seoDescription": "Refund policy for FCPX Studio extensions.",
+        "sections": [
+          {
+            "title": "Requests",
+            "text": "Refund requests are handled by Paddle, our reseller. Contact Paddle buyer support or write to us with your order number."
+          },
+          {
+            "title": "Free trial",
+            "text": "Most extensions offer a free trial so you can make sure they fit your workflow before buying."
+          }
+        ]
+      },
+      "notice": {
+        "title": "Legal notice",
+        "seoDescription": "Legal notice for the FCPX Studio website.",
+        "sections": [
+          {
+            "title": "Publisher",
+            "text": "Company name, legal form, address and registration number to be added."
+          },
+          {
+            "title": "Hosting",
+            "text": "Hosting provider name and address to be added."
+          },
+          {
+            "title": "Trademarks",
+            "text": "Final Cut Pro and macOS are trademarks of Apple Inc. FCPX Studio is not affiliated with Apple."
+          }
+        ]
+      }
+    }
+  },
+  "NotFound": {
+    "title": "Page not found.",
+    "lead": "The page you’re looking for doesn’t exist or has moved."
   }
 }

@@ -1,0 +1,122 @@
+name: Build and deploy
+
+# Every push to main checks the code, builds the image, publishes it to GHCR, then restarts
+# web on the VPS (stack defined in the FCPX-Studio/deploy repo).
+#
+#   ghcr.io/fcpx-studio/web:latest      what the VPS runs (WEB_TAG=latest)
+#   ghcr.io/fcpx-studio/web:sha-<7>     permanent, for rollbacks (WEB_TAG=sha-abc1234)
+#
+# Build-time settings come from this repo's Variables (Settings → Secrets and variables →
+# Actions → Variables). None is secret, and they are baked into the browser bundle:
+#   NEXT_PUBLIC_SITE_URL             https://fcpxstudio.shop
+#   NEXT_PUBLIC_API_URL              https://api.fcpxstudio.shop
+#   NEXT_PUBLIC_DOWNLOAD_URL         https://download.fcpxstudio.shop
+#   NEXT_PUBLIC_MEDIA_URL            https://media.fcpxstudio.shop
+#   NEXT_PUBLIC_PADDLE_CLIENT_TOKEN  live_…
+#   NEXT_PUBLIC_PADDLE_ENVIRONMENT   production
+#   DATA_API_URL                     https://api.fcpxstudio.shop/data/v1 (prerenders the catalog)
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# A newer push waits for the running deploy instead of interrupting it
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  IMAGE: ghcr.io/fcpx-studio/web
+  SERVICE: web
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+
+  image:
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: docker/setup-buildx-action@v4
+
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ${{ env.IMAGE }}
+          tags: |
+            type=raw,value=latest
+            type=sha,prefix=sha-,format=short
+
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          # Layer cache between runs: only changed layers are rebuilt
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          build-args: |
+            NEXT_PUBLIC_SITE_URL=${{ vars.NEXT_PUBLIC_SITE_URL }}
+            NEXT_PUBLIC_API_URL=${{ vars.NEXT_PUBLIC_API_URL }}
+            NEXT_PUBLIC_DOWNLOAD_URL=${{ vars.NEXT_PUBLIC_DOWNLOAD_URL }}
+            NEXT_PUBLIC_MEDIA_URL=${{ vars.NEXT_PUBLIC_MEDIA_URL }}
+            NEXT_PUBLIC_PADDLE_CLIENT_TOKEN=${{ vars.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN }}
+            NEXT_PUBLIC_PADDLE_ENVIRONMENT=${{ vars.NEXT_PUBLIC_PADDLE_ENVIRONMENT }}
+            DATA_API_URL=${{ vars.DATA_API_URL }}
+
+  deploy:
+    needs: image
+    runs-on: ubuntu-latest
+    # VPS_* are organization secrets shared by every service repo
+    env:
+      VPS_HOST: ${{ secrets.VPS_HOST }}
+      VPS_USER: ${{ secrets.VPS_USER }}
+    steps:
+      - name: Set up SSH
+        env:
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      # flock: waits for any other deploy on the VPS (deploy repo, other services)
+      # to finish, so two `docker compose up` never recreate a container at once.
+      - name: Pull and restart ${{ env.SERVICE }}
+        run: |
+          ssh "$VPS_USER@$VPS_HOST" "
+            set -e
+            exec 9> ~/.deploy.lock
+            flock -w 600 9
+            cd deploy
+            docker compose pull $SERVICE
+            docker compose up -d $SERVICE
+            docker image prune -f
+            docker compose ps $SERVICE
+          "
