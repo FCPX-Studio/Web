@@ -38,6 +38,7 @@
     "after": "After",
     "compare": "Before and after comparison",
     "comparePosition": "Comparison position",
+    "playVideo": "Play video",
     "vatNote": "VAT calculated at checkout",
     "needHelp": "Need help?",
     "visitSupport": "Visit Support",
@@ -47,7 +48,7 @@
   "Home": {
     "heroEyebrow": "Extensions for Final Cut Pro",
     "heroTitle": "Edit faster. Create with more freedom.",
-    "heroSubtitle": "Professional extensions that automate repetitive tasks and keep your focus on the story.",
+    "heroSubtitle": "New creative powers for Final Cut Pro. Everything you need for your boldest ideas, right on the timeline.",
     "extensionsTitle": "Final Cut Pro extensions.",
     "assetsEyebrow": "Free assets",
     "assetsTitle": "Free motion templates.",
@@ -75,22 +76,6 @@
         "text": "Lives inside Final Cut Pro, right where you already work."
       }
     },
-    "workflowTitle": "From raw footage to first cut.",
-    "workflowLead": "Drag the handle to compare a manual rough cut with the same timeline after one pass.",
-    "workflowSteps": [
-      {
-        "title": "Select your clips",
-        "text": "Pick a project or an event, nothing to export or prepare."
-      },
-      {
-        "title": "Run the extension",
-        "text": "One click from the Final Cut Pro interface. Adjust only what you need."
-      },
-      {
-        "title": "Keep editing",
-        "text": "The result lands on your timeline, fully editable, ready for your touch."
-      }
-    ],
     "nativeEyebrow": "Built for Final Cut Pro",
     "nativeTitle": "Feels native. Because it is.",
     "nativeLead": "Installed in one step, optimized for Apple silicon, and kept up to date with every release of Final Cut Pro and macOS.",
@@ -99,8 +84,8 @@
       "lifetime": "Lifetime access"
     },
     "testimonial": {
-      "quote": "I used to spend my first morning on every documentary just cleaning up interviews. Now it’s my first coffee.",
-      "author": "Filip — Documentary editor"
+      "quote": "Ideas come faster when every tool you need is in one app. Now I just try things, right on the timeline.",
+      "author": "Filip — Freelance filmmaker"
     }
   },
   "Footer": {
@@ -175,6 +160,15 @@
     "demoTitle": "See it on a real project.",
     "specsTitle": "Specifications",
     "faqTitle": "Questions",
+    "faqTrial": {
+      "question": "Can I try the extension before buying it?",
+      "answer": "Yes. {name} comes with a free {days}-day trial, with all features included.",
+      "answerNoDays": "Yes. {name} comes with a free trial, with all features included."
+    },
+    "faqUpdates": {
+      "question": "Are updates free?",
+      "answer": "Yes. All updates for version {major}.x are free."
+    },
     "closingTitle": "Ready when you are.",
     "spec": {
       "fcp": "Final Cut Pro",
@@ -184,14 +178,12 @@
       "processor": "Processor",
       "appleSilicon": "Apple silicon",
       "intel": "Intel",
+      "memory": "Memory",
+      "memoryValue": "{gb} GB recommended",
       "license": "License",
       "licenseValue": "Lifetime access",
       "licenseTimedValue": "{days}-day license",
       "licenseOption": "{name} ({price}): {terms}",
-      "trial": "Free trial",
-      "trialValue": "{days} days, all features included",
-      "updates": "Updates",
-      "updatesValue": "Free updates for version {major}.x",
       "version": "Current version"
     }
   },
@@ -255,12 +247,7 @@
     "detailsTitle": "Details",
     "size": "Download size",
     "installation": "Installation",
-    "installationValue": {
-      "installer": "Installer included (automatic)",
-      "lut": "Installers for Mac and Windows",
-      "motion-effects": "Manual, one folder to copy",
-      "custom-overlay": "Manual, files to copy"
-    },
+    "installationValue": "Manual, instructions included",
     "license": "License",
     "licenseValue": "Royalty-free for personal and commercial projects. Redistribution is not allowed.",
     "moreEyebrow": "Want to go further?",

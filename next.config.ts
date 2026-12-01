@@ -28,6 +28,10 @@ const nextConfig: NextConfig = {
   output: "standalone",
   cacheComponents: true,
   partialPrefetching: true,
+  images: {
+    // Miniatures des vidéos YouTube (composant YouTubeVideo).
+    remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" }],
+  },
   turbopack: {
     rules: {
       "*.css": {

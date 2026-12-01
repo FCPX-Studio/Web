@@ -59,6 +59,8 @@ export type Requirements = {
   macos: string;
   appleSilicon?: boolean;
   intel?: boolean;
+  /** Mémoire (unifiée) recommandée, en Go, ex. 16. Affichée dans les caractéristiques si renseignée. */
+  memoryGb?: number;
 };
 
 /**
@@ -86,6 +88,8 @@ export type ProductEntry<C> = {
     heroVideo?: string;
     /** Première image de la vidéo du hero (webp 1920×1080), ex. "/media/extensions/<slug>/hero-poster.webp". */
     poster?: string;
+    /** Section « intégration » : vidéos animées du hero de l'accueil (hero-reel.ts) à la place de l'interface FCP stylisée. */
+    integrationReel?: boolean;
   };
   content: Localized<C>;
 };
@@ -118,6 +122,8 @@ export type ProductContent = {
     text: string;
     before?: { value: string; label: string };
     after?: { value: string; label: string };
+    /** Vidéo YouTube (identifiant, ex. "dQw4w9WgXcQ") à la place de la comparaison avant / après. */
+    youtube?: string;
   };
   /** Cas d'usage (section 3), 2 à 4. */
   useCases?: { title: string; text: string; icon?: IconName }[];

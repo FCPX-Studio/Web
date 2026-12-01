@@ -146,7 +146,7 @@ export default async function AssetPage({ params }: PageProps<"/[locale]/assets/
               { label: "Final Cut Pro", value: `${asset.requirements.fcp}+` },
               { label: t("resolution"), value: resolutions },
               ...(size ? [{ label: t("size"), value: size }] : []),
-              { label: t("installation"), value: t(`installationValue.${install.kind}`) },
+              { label: t("installation"), value: t("installationValue") },
               { label: t("license"), value: t("licenseValue") },
             ]}
           />

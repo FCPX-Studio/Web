@@ -38,6 +38,7 @@
     "after": "Après",
     "compare": "Comparaison avant / après",
     "comparePosition": "Position de la comparaison",
+    "playVideo": "Lire la vidéo",
     "vatNote": "TVA calculée lors du paiement",
     "needHelp": "Besoin d’aide ?",
     "visitSupport": "Consulter le support",
@@ -47,7 +48,7 @@
   "Home": {
     "heroEyebrow": "Extensions pour Final Cut Pro",
     "heroTitle": "Montez plus vite. Créez avec plus de liberté.",
-    "heroSubtitle": "Des extensions professionnelles qui automatisent les tâches répétitives et gardent votre attention sur l’histoire.",
+    "heroSubtitle": "De nouveaux pouvoirs créatifs pour Final Cut Pro. Tout ce qu’il faut pour vos idées les plus audacieuses, directement sur la timeline.",
     "extensionsTitle": "Extensions Final Cut Pro.",
     "assetsEyebrow": "Assets gratuits",
     "assetsTitle": "Templates Motion gratuits.",
@@ -75,22 +76,6 @@
         "text": "Directement dans Final Cut Pro, là où vous travaillez déjà."
       }
     },
-    "workflowTitle": "Des rushes au premier montage.",
-    "workflowLead": "Faites glisser la poignée pour comparer un dérushage manuel avec la même timeline après un seul passage.",
-    "workflowSteps": [
-      {
-        "title": "Sélectionnez vos plans",
-        "text": "Choisissez un projet ou un événement, rien à exporter ni à préparer."
-      },
-      {
-        "title": "Lancez l’extension",
-        "text": "Un clic depuis l’interface de Final Cut Pro. Ajustez seulement ce qui compte."
-      },
-      {
-        "title": "Continuez le montage",
-        "text": "Le résultat arrive dans votre timeline, entièrement modifiable."
-      }
-    ],
     "nativeEyebrow": "Conçu pour Final Cut Pro",
     "nativeTitle": "Natif. Parce qu’il l’est.",
     "nativeLead": "Installé en une étape, optimisé pour Apple silicon et mis à jour à chaque version de Final Cut Pro et de macOS.",
@@ -99,8 +84,8 @@
       "lifetime": "Accès à vie"
     },
     "testimonial": {
-      "quote": "Je passais la première matinée de chaque documentaire à nettoyer les interviews. Aujourd’hui, c’est le temps de mon premier café.",
-      "author": "Filip — Monteur de documentaires"
+      "quote": "Les idées viennent plus vite quand on a tous ses outils dans un seul logiciel. Maintenant, j’essaie directement sur la timeline.",
+      "author": "Filip — Vidéaste indépendant"
     }
   },
   "Footer": {
@@ -175,6 +160,15 @@
     "demoTitle": "Sur un vrai projet.",
     "specsTitle": "Spécifications",
     "faqTitle": "Questions",
+    "faqTrial": {
+      "question": "Puis-je essayer l’extension avant de l’acheter ?",
+      "answer": "Oui. {name} propose un essai gratuit de {days} jours, avec toutes les fonctionnalités incluses.",
+      "answerNoDays": "Oui. {name} propose un essai gratuit, avec toutes les fonctionnalités incluses."
+    },
+    "faqUpdates": {
+      "question": "Les mises à jour sont-elles gratuites ?",
+      "answer": "Oui. Toutes les mises à jour de la version {major}.x sont gratuites."
+    },
     "closingTitle": "Prêt quand vous l’êtes.",
     "spec": {
       "fcp": "Final Cut Pro",
@@ -184,14 +178,12 @@
       "processor": "Processeur",
       "appleSilicon": "Apple silicon",
       "intel": "Intel",
+      "memory": "Mémoire",
+      "memoryValue": "{gb} Go recommandés",
       "license": "Licence",
       "licenseValue": "Accès à vie",
       "licenseTimedValue": "Licence de {days} jours",
       "licenseOption": "{name} ({price}) : {terms}",
-      "trial": "Essai gratuit",
-      "trialValue": "{days} jours, toutes les fonctionnalités incluses",
-      "updates": "Mises à jour",
-      "updatesValue": "Mises à jour gratuites pour la version {major}.x",
       "version": "Version actuelle"
     }
   },
@@ -255,12 +247,7 @@
     "detailsTitle": "Détails",
     "size": "Taille du téléchargement",
     "installation": "Installation",
-    "installationValue": {
-      "installer": "Installeur inclus (automatique)",
-      "lut": "Installeurs Mac et Windows",
-      "motion-effects": "Manuelle, un dossier à copier",
-      "custom-overlay": "Manuelle, des fichiers à copier"
-    },
+    "installationValue": "Manuelle, instructions incluses",
     "license": "Licence",
     "licenseValue": "Libre de droits pour les projets personnels et commerciaux. Redistribution interdite.",
     "moreEyebrow": "Envie d’aller plus loin ?",

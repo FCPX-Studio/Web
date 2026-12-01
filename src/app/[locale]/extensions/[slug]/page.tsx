@@ -13,6 +13,7 @@ import { FeatureBlock } from "@/components/marketing/FeatureBlock";
 import { FeatureVisual } from "@/components/marketing/FeatureVisual";
 import { FinalCta } from "@/components/marketing/FinalCta";
 import { Hero } from "@/components/marketing/Hero";
+import { HeroReel } from "@/components/marketing/HeroReel";
 import { SectionHeading } from "@/components/marketing/SectionHeading";
 import { SpecsTable } from "@/components/marketing/SpecsTable";
 import { Steps } from "@/components/marketing/Steps";
@@ -20,10 +21,12 @@ import { Tiles } from "@/components/marketing/Tiles";
 import { BadgeList } from "@/components/ui/Badge";
 import { LoopVideo } from "@/components/ui/LoopVideo";
 import { MediaPlaceholder } from "@/components/ui/MediaPlaceholder";
+import { YouTubeVideo } from "@/components/ui/YouTubeVideo";
 import { Reveal } from "@/components/ui/Reveal";
 import { AppIcon } from "@/components/ui/StatusIcons";
 import { formatPrice, getPlugin, getPlugins, macosName, mainLicense, majorVersion, paidLicenses, requirementBadges, staticSlugs, trialLicense } from "@/data/catalog";
 import { getLocaleContent } from "@/data/content";
+import { resolvedHeroReel } from "@/data/hero-reel";
 import { extensionIcon, mediaHref } from "@/lib/media";
 
 export async function generateStaticParams() {
@@ -67,6 +70,7 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/exten
     { label: t("spec.fcp"), value: t("spec.fcpValue", { version: req.fcp }) },
     { label: t("spec.macos"), value: t("spec.macosValue", { version: req.macos, name: macosName(req.macos) }).replace("  ", " ") },
     { label: t("spec.processor"), value: t("spec.appleSilicon") },
+    ...(req.memoryGb ? [{ label: t("spec.memory"), value: t("spec.memoryValue", { gb: req.memoryGb }) }] : []),
     {
       label: t("spec.license"),
       value:
@@ -80,9 +84,23 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/exten
           </ul>
         ),
     },
-    ...(trial?.life_duration_days ? [{ label: t("spec.trial"), value: t("spec.trialValue", { days: trial.life_duration_days }) }] : []),
-    { label: t("spec.updates"), value: t("spec.updatesValue", { major: majorVersion(product.version.label) }) },
     { label: t("spec.version"), value: product.version.label },
+  ];
+
+  // Questions communes à toutes les extensions, ajoutées à la fin de leur FAQ (essai et version tirés de DataAPI).
+  const faq = [
+    ...content.faq,
+    ...(trial
+      ? [
+          {
+            question: t("faqTrial.question"),
+            answer: trial.life_duration_days
+              ? t("faqTrial.answer", { name: product.name, days: trial.life_duration_days })
+              : t("faqTrial.answerNoDays", { name: product.name }),
+          },
+        ]
+      : []),
+    { question: t("faqUpdates.question"), answer: t("faqUpdates.answer", { major: majorVersion(product.version.label) }) },
   ];
 
   return (
@@ -145,7 +163,11 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/exten
               <SectionHeading title={content.benefit.title} lead={content.benefit.text} />
             </Reveal>
             <Reveal className="mt-14">
-              <BeforeAfter beforeLabel={c("before")} afterLabel={c("after")} label={c("compare")} sliderLabel={c("comparePosition")} />
+              {content.benefit.youtube ? (
+                <YouTubeVideo id={content.benefit.youtube} title={content.benefit.title} playLabel={c("playVideo")} className="mx-auto max-w-[640px]" />
+              ) : (
+                <BeforeAfter beforeLabel={c("before")} afterLabel={c("after")} label={c("compare")} sliderLabel={c("comparePosition")} />
+              )}
             </Reveal>
             {content.benefit.before && content.benefit.after && (
               <Reveal>
@@ -179,14 +201,24 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/exten
 
       {/* 5. Intégration Final Cut Pro */}
       {content.integration && (
-        <Section tone="dark">
+        <Section tone="dark" className={product.media?.integrationReel ? "overflow-x-clip" : undefined}>
           <div className="wrap-wide">
             <Reveal>
               <SectionHeading eyebrow={t("integrationEyebrow")} title={content.integration.title} lead={content.integration.text} className="mb-14" />
             </Reveal>
-            <Reveal>
-              <FcpMockup plugin={{ name: product.name, rows: content.features.slice(0, 4).map((f) => f.eyebrow) }} />
-            </Reveal>
+            {product.media?.integrationReel ? (
+              <Reveal className="mix-blend-screen">
+                {/* Rogné en hauteur (marge de py-12 pour le relief 3D) : le plan ne déborde jamais sur le titre ni les étapes.
+                    En largeur, c'est la section qui rogne (overflow-x-clip), au bord de l'écran. */}
+                <div className="overflow-y-clip py-12">
+                  <HeroReel className="max-sm:scale-125" clips={resolvedHeroReel()} />
+                </div>
+              </Reveal>
+            ) : (
+              <Reveal>
+                <FcpMockup plugin={{ name: product.name, rows: content.features.slice(0, 4).map((f) => f.eyebrow) }} />
+              </Reveal>
+            )}
             <Reveal className="wrap mt-20 px-0!">
               <Steps items={content.integration.steps} />
             </Reveal>
@@ -225,11 +257,11 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/exten
       </Section>
 
       {/* 8. FAQ */}
-      {content.faq.length > 0 && (
+      {faq.length > 0 && (
         <Section tone="subtle" id="faq">
           <Reveal className="wrap">
             <h2 className="type-h2 mb-10">{t("faqTitle")}</h2>
-            <Faq items={content.faq} />
+            <Faq items={faq} />
           </Reveal>
         </Section>
       )}
@@ -262,7 +294,7 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/exten
                   </BuyButton>
                 ))}
               {trial && (
-                <BuyButton priceId={trial.paddle_price_id} variant="secondary">
+                <BuyButton priceId={trial.paddle_price_id} variant="link">
                   {buyLabel(trial, c, locale)}
                 </BuyButton>
               )}

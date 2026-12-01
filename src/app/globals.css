@@ -421,6 +421,27 @@
 }
 @keyframes fcp-playhead { from { left: 22%; } to { left: 74%; } }
 
+/* ---------- Vidéos du hero de l'accueil (composant HeroReel) ---------- */
+@layer components {
+  /* Espace 3D : chaque vidéo est un plan posé par JS (transform), une seule visible à la fois. */
+  .hero-reel {
+    position: relative;
+    aspect-ratio: 2560 / 1186;
+    perspective: 1600px; /* REEL_PERSPECTIVE, mis à l'échelle de la largeur par HeroReel */
+    transform-style: preserve-3d;
+    pointer-events: none;
+  }
+  .hero-reel video {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    /* contain : une vidéo d'un autre format n'est pas rognée ; les bandes vides restent transparentes (mode screen). */
+    object-fit: contain;
+    opacity: 0;
+    backface-visibility: hidden;
+    will-change: transform;
+  }
+  .hero-reel video[data-active] { opacity: 1; }
+}
+
 /* ---------- Apparition au scroll (composant Reveal) ---------- */
 @layer components {
   .reveal { transition: opacity 600ms var(--ease-out-soft), transform 600ms var(--ease-out-soft); }

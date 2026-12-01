@@ -18,6 +18,7 @@ export function Hero({
   accent = "#2997ff",
   full,
   titleClassName,
+  mediaClassName,
 }: {
   /** Élément au-dessus du sur-titre (icône produit…) */
   before?: ReactNode;
@@ -32,6 +33,8 @@ export function Hero({
   accent?: string;
   full?: boolean;
   titleClassName?: string;
+  /** Classes du conteneur du visuel (ex. marge négative pour qu'il remonte sous le texte). */
+  mediaClassName?: string;
 }) {
   return (
     <section
@@ -41,7 +44,8 @@ export function Hero({
       )}
       style={{ "--product-accent": accent } as CSSProperties}
     >
-      <div className="wrap space-y-5">
+      {/* Texte au-dessus du visuel (z-10) : le visuel peut remonter dessous sans le masquer. Pas de z-index sur le conteneur du visuel : il créerait un contexte d'empilement et isolerait son mode de fusion (screen) du fond. */}
+      <div className="wrap relative z-10 space-y-5">
         {before && <div className="flex justify-center">{before}</div>}
         {eyebrow && <p className={cx("type-eyebrow", eyebrowMuted && "text-fg-muted")}>{eyebrow}</p>}
         <h1 className={cx("type-display", titleClassName)}>{title}</h1>
@@ -50,7 +54,7 @@ export function Hero({
         {note && <p className="text-sm text-fg-muted">{note}</p>}
         {badges && <div className="pt-1">{badges}</div>}
       </div>
-      {media && <div className="wrap-wide">{media}</div>}
+      {media && <div className={cx("wrap-wide relative", mediaClassName)}>{media}</div>}
     </section>
   );
 }

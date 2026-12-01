@@ -94,6 +94,7 @@ const macosNames: Record<string, string> = {
   "14": "Sonoma",
   "15": "Sequoia",
   "26": "Tahoe",
+  "27": "Golden Gate",
 };
 
 /** Nom commercial d'une version de macOS, ex. "13" → "Ventura". */
