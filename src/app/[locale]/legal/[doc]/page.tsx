@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/legal/[d
 
 /**
  * Gabarit unique des pages légales (colonne de 680 px).
- * TODO : remplacer les brouillons de messages/{en,fr}.json (Legal.docs) par les textes définitifs.
+ * Textes : messages/{en,fr}.json (Legal.docs). `text` accepte une chaîne ou une liste de paragraphes.
  */
 export default async function LegalPage({ params }: PageProps<"/[locale]/legal/[doc]">) {
   const { doc } = await params;
@@ -34,7 +34,7 @@ export default async function LegalPage({ params }: PageProps<"/[locale]/legal/[
 
   const t = await getTranslations("Legal");
   const format = await getFormatter();
-  const sections = t.raw(`docs.${doc}.sections`) as { title: string; text: string }[];
+  const sections = t.raw(`docs.${doc}.sections`) as { title: string; text: string | string[] }[];
 
   return (
     <article className="section-y">
@@ -43,12 +43,15 @@ export default async function LegalPage({ params }: PageProps<"/[locale]/legal/[
         <p className="mt-4 text-sm text-fg-muted">
           {t("updated", { date: format.dateTime(new Date(site.legalUpdated), { dateStyle: "long" }) })}
         </p>
-        <p className="mt-8 rounded-2xl bg-bg-subtle px-5 py-4 text-sm text-fg-muted">{t("draftNotice")}</p>
         <div className="mt-12 space-y-10">
           {sections.map((section) => (
             <section key={section.title}>
               <h2 className="mb-3 text-[21px] font-semibold tracking-tight">{section.title}</h2>
-              <p className="text-fg-muted">{section.text}</p>
+              <div className="space-y-3 text-fg-muted">
+                {[section.text].flat().map((paragraph, i) => (
+                  <p key={i}>{paragraph}</p>
+                ))}
+              </div>
             </section>
           ))}
         </div>

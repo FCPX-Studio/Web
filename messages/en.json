@@ -104,12 +104,13 @@
     "company": "Company",
     "contact": "Contact",
     "legalNotice": "Legal notice",
-    "terms": "Terms of sale",
+    "terms": "Terms & Conditions",
     "privacy": "Privacy",
     "refunds": "Refunds",
     "rights": "© {year} FCPX Studio. All rights reserved.",
     "trademark": "Final Cut Pro and macOS are trademarks of Apple Inc. FCPX Studio is not affiliated with Apple.",
-    "luts": "LUTs"
+    "luts": "LUTs",
+    "cookieSettings": "Cookie settings"
   },
   "Assets": {
     "types": {
@@ -167,7 +168,7 @@
     },
     "faqUpdates": {
       "question": "Are updates free?",
-      "answer": "Yes. All updates for version {major}.x are free."
+      "answer": "Yes. Your license includes free lifetime updates, major versions included."
     },
     "closingTitle": "Ready when you are.",
     "spec": {
@@ -340,7 +341,7 @@
       },
       {
         "question": "Are updates free?",
-        "answer": "Yes. Updates within the same major version are free. Download the latest version from this page and install it over the previous one."
+        "answer": "Yes. Your license includes free lifetime updates, major versions included. Download the latest version from the product page and install it over the previous one."
       },
       {
         "question": "How do I get an invoice?",
@@ -365,77 +366,237 @@
   },
   "Legal": {
     "updated": "Last updated: {date}",
-    "draftNotice": "Draft to be completed before launch. Replace this text with the final version validated for your business.",
     "docs": {
       "terms": {
-        "title": "Terms of sale",
-        "seoDescription": "Terms of sale for FCPX Studio extensions.",
+        "title": "Terms and conditions",
+        "seoDescription": "Terms and conditions for the purchase and use of FCPX Studio extensions for Final Cut Pro.",
         "sections": [
           {
-            "title": "Seller",
-            "text": "Orders are processed by Paddle.com, which acts as reseller and merchant of record."
+            "title": "About these terms",
+            "text": [
+              "These terms and conditions apply to the purchase and use of the products sold on fcpxstudio.shop. The website and the products are published by FCPX Studio, 25 rue Guilloud, Lyon, France (“FCPX Studio”, “we”). You can reach us at contact@fcpxstudio.shop.",
+              "By purchasing, downloading or using a product, you accept these terms. Please read them, along with our Refund policy and Privacy policy, before buying."
+            ]
+          },
+          {
+            "title": "Paddle, our reseller",
+            "text": [
+              "Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer service inquiries and handles returns.",
+              "Your purchase is therefore also governed by Paddle’s Buyer Terms (paddle.com/legal/buyers). These terms govern the license FCPX Studio grants you to use the product."
+            ]
           },
           {
             "title": "Products",
-            "text": "FCPX Studio sells software licenses for extensions for Final Cut Pro. A license gives lifetime access to the purchased version."
+            "text": [
+              "FCPX Studio publishes extensions (plugins, effects and transitions) for Final Cut Pro on macOS, as well as free assets (titles, transitions, effects and LUTs).",
+              "Each product page describes the product, its features and its system requirements (Final Cut Pro and macOS versions, processor, recommended memory). Please check that your Mac meets these requirements and use the free trial, when available, before buying."
+            ]
           },
           {
-            "title": "Price and payment",
-            "text": "Prices are shown on each product page. Taxes are calculated at checkout by Paddle."
+            "title": "Prices and payment",
+            "text": [
+              "Prices are shown on each product page. Products are sold as a one-time purchase: there is no subscription and no recurring payment.",
+              "Applicable taxes (such as VAT) are calculated by Paddle at checkout according to your country, and the final price is shown before you pay. Payment is processed securely by Paddle; FCPX Studio never receives your card details."
+            ]
           },
           {
             "title": "Delivery",
-            "text": "The license key is sent by email and the download is available immediately after payment."
+            "text": "Products are delivered digitally. Right after payment, your license key is sent to the email address used at checkout and the download is available from your order page and from the product page. Nothing is shipped physically."
+          },
+          {
+            "title": "License",
+            "text": [
+              "When you buy a product, FCPX Studio grants you a personal, non-exclusive, non-transferable and perpetual license to use it, under these terms.",
+              "Unless the product page states otherwise, one license can be activated on two Macs, for example your desktop and your laptop. To use the product on another Mac, deactivate it on one of them first or contact us.",
+              "You may use the products for personal and commercial work, including client projects. The videos you create with them belong to you, with no royalty to pay.",
+              "You may not sell, rent, share, publish or redistribute the products or license keys, use one license on more Macs than it allows, decompile or reverse engineer the products (except where the law allows it), or bypass the license activation."
+            ]
+          },
+          {
+            "title": "Updates",
+            "text": "Your license includes free lifetime updates for the product, major versions included, at no extra cost. We work to keep our products compatible with new versions of Final Cut Pro and macOS, but we cannot guarantee compatibility with versions released after your purchase."
+          },
+          {
+            "title": "Free trials and free assets",
+            "text": [
+              "Free trials let you test a product before buying it, for the duration shown on the product page. Some features may be limited during the trial.",
+              "Free assets may be used in personal and commercial projects. They may not be resold or redistributed, on their own or as part of another pack of assets."
+            ]
+          },
+          {
+            "title": "Refunds",
+            "text": "Refunds are covered by our Refund policy. In short: a license can be refunded within 14 days of purchase as long as it has not been activated. Once a license has been activated, it is no longer refundable, except in the cases described in the Refund policy."
+          },
+          {
+            "title": "Support",
+            "text": "Installation and activation guides are available on the Support page. For any other question, write to contact@fcpxstudio.shop. We usually reply within two business days."
+          },
+          {
+            "title": "Warranty and liability",
+            "text": [
+              "We take great care in developing our products and fix reported bugs as quickly as we can. If you are a consumer, you benefit from the legal guarantee of conformity for digital content provided by the law of your country, and nothing in these terms limits it.",
+              "To the extent permitted by law, FCPX Studio is not liable for indirect damages, such as loss of data, loss of revenue or project delays. We recommend that you keep backups of your libraries and projects. Our total liability is limited to the amount you paid for the product concerned, except in case of gross negligence or intentional misconduct."
+            ]
+          },
+          {
+            "title": "Intellectual property",
+            "text": [
+              "The products, their code, their visuals, the FCPX Studio name and logo, and the content of this website belong to FCPX Studio and are protected by intellectual property laws. Buying a license gives you a right to use the product, not ownership of it.",
+              "Final Cut Pro and macOS are trademarks of Apple Inc. FCPX Studio is not affiliated with Apple."
+            ]
+          },
+          {
+            "title": "Changes to these terms",
+            "text": "We may update these terms from time to time. The version in force on the date of your purchase applies to that purchase. The date of the latest update is shown at the top of this page."
+          },
+          {
+            "title": "Governing law and disputes",
+            "text": [
+              "These terms are governed by French law. If you are a consumer, you also keep the protection of the mandatory rules of the country where you live.",
+              "If a problem arises, please contact us first at contact@fcpxstudio.shop: we will do our best to find a solution together. Failing an amicable solution, disputes with business customers fall under the exclusive jurisdiction of the courts of Lyon, France; consumers may bring a claim before the competent courts provided by law."
+            ]
+          },
+          {
+            "title": "Contact",
+            "text": "FCPX Studio, 25 rue Guilloud, Lyon, France. Email: contact@fcpxstudio.shop."
           }
         ]
       },
       "privacy": {
         "title": "Privacy policy",
-        "seoDescription": "How FCPX Studio handles your personal data.",
+        "seoDescription": "How FCPX Studio collects, uses and protects your personal data.",
         "sections": [
           {
-            "title": "Data we collect",
-            "text": "Payment data is handled by Paddle. FCPX Studio receives your email address and order details to deliver and manage your license."
+            "title": "Who we are",
+            "text": [
+              "FCPX Studio, 25 rue Guilloud, Lyon, France, is the data controller for the personal data described in this policy. For any question about your data, write to contact@fcpxstudio.shop.",
+              "Paddle.com, our reseller and Merchant of Record, processes your payment and billing data as an independent data controller, under its own privacy policy (paddle.com/legal/privacy)."
+            ]
           },
           {
-            "title": "Purpose",
-            "text": "Your data is used to deliver licenses, provide support and send essential product information."
+            "title": "Data we collect",
+            "text": [
+              "Orders: Paddle shares with us your name, email address, country, order number, the products purchased and the licenses issued. We never receive your card or bank details.",
+              "Licenses: when you activate a product, we record the license key, an anonymous identifier of the Mac, the product and macOS versions, and the activation date.",
+              "Support: the messages you send us and the information they contain.",
+              "Website: with your consent, Google Analytics collects information about your visit (pages viewed, browser and device type, approximate location based on IP, traffic source) using cookies. We do not use this data to identify you."
+            ]
+          },
+          {
+            "title": "Why we use it",
+            "text": [
+              "To deliver your products and license keys, manage activations and provide support (performance of the contract).",
+              "To keep our accounting and tax records (legal obligation).",
+              "To prevent fraud and license abuse, keep our services secure, and send you essential information about your products, such as important updates (legitimate interest).",
+              "To measure our website’s audience and improve it (your consent, which you can withdraw at any time).",
+              "We do not sell your data and we do not send you marketing emails without your consent."
+            ]
+          },
+          {
+            "title": "Who receives it",
+            "text": [
+              "Your data is only accessible to FCPX Studio and to the providers we need to run the service: Paddle (payment, invoicing and refunds), Hostinger (hosting of the website and our servers) and Google (audience measurement, only if you accept analytics cookies). These providers may only use your data to provide their service.",
+              "Some providers, such as Google, may process data outside the European Union. These transfers are covered by appropriate safeguards, such as the EU–US Data Privacy Framework or the European Commission’s standard contractual clauses."
+            ]
+          },
+          {
+            "title": "How long we keep it",
+            "text": [
+              "Order and license data: as long as your license is in use, then for 10 years for accounting and legal purposes.",
+              "Support messages: 3 years after our last exchange.",
+              "Analytics data: 14 months. Analytics cookies are kept for up to 13 months."
+            ]
+          },
+          {
+            "title": "Cookies",
+            "text": [
+              "The website uses a cookie to remember your language, which is necessary for it to work and does not require consent.",
+              "Google Analytics cookies (_ga and _ga_*) are only set if you accept them. You can refuse them, or change your choice at any time, through the “Cookie settings” link at the bottom of every page. Refusing them has no effect on your use of the website.",
+              "Paddle may set its own cookies when you open the checkout, in order to process your payment and prevent fraud."
+            ]
           },
           {
             "title": "Your rights",
-            "text": "You can request access, correction or deletion of your data by contacting us."
+            "text": [
+              "Under the GDPR, you have the right to access, correct and delete your data, to restrict or object to its processing, to data portability, and to withdraw your consent at any time. You can also give instructions on what happens to your data after your death. To exercise these rights, write to contact@fcpxstudio.shop. We reply within one month.",
+              "If you believe your rights are not respected, you can file a complaint with the CNIL (www.cnil.fr), the French data protection authority, or with the authority of your country."
+            ]
+          },
+          {
+            "title": "Security",
+            "text": "The website is served over HTTPS. Access to your data is restricted to what is needed to deliver and support your products, and our providers are chosen for their security guarantees."
+          },
+          {
+            "title": "Changes to this policy",
+            "text": "We may update this policy, for example when we add a feature or a provider. The date of the latest update is shown at the top of this page."
           }
         ]
       },
       "refunds": {
         "title": "Refund policy",
-        "seoDescription": "Refund policy for FCPX Studio extensions.",
+        "seoDescription": "Refund policy for FCPX Studio extensions: refunds within 14 days for licenses that have not been activated.",
         "sections": [
           {
-            "title": "Requests",
-            "text": "Refund requests are handled by Paddle, our reseller. Contact Paddle buyer support or write to us with your order number."
+            "title": "Try before you buy",
+            "text": "Most of our extensions offer a free trial with no license key needed. We encourage you to use it to check that the product works on your Mac and fits your workflow before buying."
           },
           {
-            "title": "Free trial",
-            "text": "Most extensions offer a free trial so you can make sure they fit your workflow before buying."
+            "title": "Licenses that have not been activated",
+            "text": "You can request a full refund within 14 days of your purchase, without giving a reason, as long as the license key has not been activated on any Mac."
+          },
+          {
+            "title": "Licenses that have been activated",
+            "text": [
+              "Our products are digital content that is delivered and usable as soon as the license is activated. For this reason, a license is no longer refundable once it has been activated on a Mac.",
+              "At checkout, you agree that the content is delivered immediately and acknowledge that, as a result, you lose your right of withdrawal once the license is activated, as provided by article 16(m) of EU Directive 2011/83/EU and article L221-28 of the French Consumer Code."
+            ]
+          },
+          {
+            "title": "Exceptions",
+            "text": "Even after activation, we will refund your purchase if the product does not work as described on a Mac that meets its system requirements and we are unable to fix the problem within a reasonable time, if you were charged twice for the same product, or if the law of your country requires it. This policy does not affect your statutory rights."
+          },
+          {
+            "title": "How to request a refund",
+            "text": [
+              "Write to contact@fcpxstudio.shop with your order number and the email address used for the purchase, or contact Paddle’s buyer support at paddle.net. We reply within two business days.",
+              "Refunds are issued by Paddle, our reseller, to the original payment method. Depending on your bank, the money may take 5 to 10 business days to appear. Once a refund is issued, the license key is deactivated."
+            ]
+          },
+          {
+            "title": "Chargebacks",
+            "text": "If there is a problem with your order, please contact us before opening a dispute with your bank: we will always try to find a quick solution."
           }
         ]
       },
       "notice": {
         "title": "Legal notice",
-        "seoDescription": "Legal notice for the FCPX Studio website.",
+        "seoDescription": "Legal notice for the FCPX Studio website: publisher, hosting and payments.",
         "sections": [
           {
             "title": "Publisher",
-            "text": "Company name, legal form, address and registration number to be added."
+            "text": [
+              "The fcpxstudio.shop website is published by FCPX Studio, 25 rue Guilloud, Lyon, France.",
+              "Email: contact@fcpxstudio.shop."
+            ]
           },
           {
             "title": "Hosting",
-            "text": "Hosting provider name and address to be added."
+            "text": "The website is hosted by Hostinger International Ltd, 61 Lordou Vironos Street, 6023 Larnaca, Cyprus (www.hostinger.com)."
           },
           {
-            "title": "Trademarks",
-            "text": "Final Cut Pro and macOS are trademarks of Apple Inc. FCPX Studio is not affiliated with Apple."
+            "title": "Payments",
+            "text": "Orders are processed by our reseller and Merchant of Record, Paddle.com Market Ltd, Judd House, 18-29 Mora Street, London EC1V 8BT, United Kingdom."
+          },
+          {
+            "title": "Intellectual property",
+            "text": [
+              "All content on this website (text, images, videos, logos and software) belongs to FCPX Studio, unless stated otherwise, and may not be reproduced without permission.",
+              "Final Cut Pro and macOS are trademarks of Apple Inc. FCPX Studio is not affiliated with Apple."
+            ]
+          },
+          {
+            "title": "Personal data",
+            "text": "The way we handle your personal data is described in our Privacy policy."
           }
         ]
       }
@@ -444,5 +605,12 @@
   "NotFound": {
     "title": "Page not found.",
     "lead": "The page you’re looking for doesn’t exist or has moved."
+  },
+  "Cookies": {
+    "label": "Cookie consent",
+    "text": "We use Google Analytics cookies to understand how the site is used. Nothing is set unless you accept.",
+    "learnMore": "Learn more",
+    "accept": "Accept",
+    "decline": "Decline"
   }
 }

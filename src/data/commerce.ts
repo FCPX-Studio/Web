@@ -92,11 +92,6 @@ export function fileExtension(path: string) {
   return dot <= 0 ? "" : name.slice(dot);
 }
 
-/** Version majeure, ex. "1.2.0" → "1". */
-export function majorVersion(version: string) {
-  return version.split(".")[0];
-}
-
 /* ---------------- Liens ---------------- */
 
 /**

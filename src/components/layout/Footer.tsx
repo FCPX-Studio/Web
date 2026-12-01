@@ -3,6 +3,7 @@ import { cacheLife } from "next/cache";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getFeaturedPlugins } from "@/data/catalog";
+import { CookieSettingsButton } from "./CookieConsent";
 import type { NavItem } from "./nav";
 
 async function currentYear() {
@@ -70,6 +71,11 @@ export async function Footer() {
                     </Link>
                   </li>
                 ))}
+                {col.title === t("company") && (
+                  <li>
+                    <CookieSettingsButton label={t("cookieSettings")} />
+                  </li>
+                )}
               </ul>
             </div>
           ))}

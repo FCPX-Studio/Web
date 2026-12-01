@@ -24,7 +24,7 @@ import { MediaPlaceholder } from "@/components/ui/MediaPlaceholder";
 import { YouTubeVideo } from "@/components/ui/YouTubeVideo";
 import { Reveal } from "@/components/ui/Reveal";
 import { AppIcon } from "@/components/ui/StatusIcons";
-import { formatPrice, getPlugin, getPlugins, macosName, mainLicense, majorVersion, paidLicenses, requirementBadges, staticSlugs, trialLicense } from "@/data/catalog";
+import { formatPrice, getPlugin, getPlugins, macosName, mainLicense, paidLicenses, requirementBadges, staticSlugs, trialLicense } from "@/data/catalog";
 import { getLocaleContent } from "@/data/content";
 import { resolvedHeroReel } from "@/data/hero-reel";
 import { extensionIcon, mediaHref } from "@/lib/media";
@@ -100,7 +100,7 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/exten
           },
         ]
       : []),
-    { question: t("faqUpdates.question"), answer: t("faqUpdates.answer", { major: majorVersion(product.version.label) }) },
+    { question: t("faqUpdates.question"), answer: t("faqUpdates.answer") },
   ];
 
   return (
