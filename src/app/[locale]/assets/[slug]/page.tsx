@@ -17,6 +17,8 @@ import { Reveal } from "@/components/ui/Reveal";
 import { getAsset, getAssets, getFeaturedPlugins, localizedSize, mainLicense, requirementBadges, staticSlugs } from "@/data/catalog";
 import type { Locale } from "@/i18n/routing";
 import { getLocaleContent } from "@/data/content";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { pageMetadata, productJsonLd } from "@/lib/seo";
 
 export async function generateStaticParams() {
   return staticSlugs(await getAssets());
@@ -32,7 +34,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/assets/[
   const asset = await getAsset((await params).slug);
   if (!asset) return {};
   const { seo } = await getLocaleContent(asset);
-  return { title: seo.title, description: seo.description };
+  return pageMetadata({ path: `/assets/${asset.slug}`, title: seo.title, description: seo.description, image: asset.cover });
 }
 
 /** Page asset simple (structure-design.md § 3.3 bis) : couverture, contenu, installation, détails, passerelle. */
@@ -66,8 +68,18 @@ export default async function AssetPage({ params }: PageProps<"/[locale]/assets/
   const meta = [count, sounds, resolutions, size, `${c("version")} ${asset.version.label}`].filter((item): item is string => Boolean(item));
   const hasPreviews = asset.items.some((item) => item.preview || item.previews?.length);
 
+  const jsonLd = await productJsonLd({
+    name: asset.name,
+    description: content.seo.description,
+    path: `/assets/${asset.slug}`,
+    category: "Final Cut Pro template",
+    image: asset.cover,
+    commercial: asset,
+  });
+
   return (
     <div style={{ "--product-accent": "#30d158" } as CSSProperties}>
+      <JsonLd data={jsonLd} />
       {/* 1. Hero : couverture + téléchargement */}
       <section className="surface-dark">
         <div className="wrap-wide asset-hero grid items-center gap-10 pt-14 pb-24 lg:grid-cols-[1.3fr_1fr] lg:gap-16">

@@ -28,6 +28,9 @@ import { formatPrice, getPlugin, getPlugins, macosName, mainLicense, paidLicense
 import { getLocaleContent } from "@/data/content";
 import { resolvedHeroReel } from "@/data/hero-reel";
 import { extensionIcon, mediaHref } from "@/lib/media";
+import { pageMetadata, productJsonLd } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import type { Plugin } from "@/data/types";
 
 export async function generateStaticParams() {
   return staticSlugs(await getPlugins());
@@ -43,8 +46,11 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/extensio
   const product = await getPlugin((await params).slug);
   if (!product) return {};
   const { seo } = await getLocaleContent(product);
-  return { title: seo.title, description: seo.description };
+  return pageMetadata({ path: `/extensions/${product.slug}`, title: seo.title, description: seo.description, image: shareImage(product) });
 }
+
+/** Visuel de partage : bannière, sinon première image de la vidéo du hero, sinon image par défaut. */
+const shareImage = (product: Plugin) => product.banner ?? product.media?.poster;
 
 /** Page produit immersive (structure-design.md § 3.3). Sections 2, 3, 5 et 6 optionnelles. */
 export default async function ProductPage({ params }: PageProps<"/[locale]/extensions/[slug]">) {
@@ -103,8 +109,18 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/exten
     { question: t("faqUpdates.question"), answer: t("faqUpdates.answer") },
   ];
 
+  const jsonLd = await productJsonLd({
+    name: product.name,
+    description: content.seo.description,
+    path: `/extensions/${product.slug}`,
+    category: "Final Cut Pro extension",
+    image: shareImage(product),
+    commercial: product,
+  });
+
   return (
     <div style={accent}>
+      <JsonLd data={jsonLd} />
       {/* 0. Sous-navigation collante */}
       <ProductSubnav
         name={product.name}

@@ -11,10 +11,11 @@ import { extensionIcon } from "@/lib/media";
 import { site } from "@/config/site";
 import { downloadHref, getPlugins, localizedSize } from "@/data/catalog";
 import type { Locale } from "@/i18n/routing";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Support");
-  return { title: t("seoTitle"), description: t("seoDescription") };
+  return pageMetadata({ path: "/support", title: t("seoTitle"), description: t("seoDescription") });
 }
 
 /** Support : installation, activation, transfert, téléchargements, FAQ (ancres utilisées par le footer). */

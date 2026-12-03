@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Section } from "@/components/layout/Section";
 import { AssetCards } from "@/components/asset/AssetCards";
@@ -14,6 +15,13 @@ import { Reveal } from "@/components/ui/Reveal";
 import { TextLink } from "@/components/ui/TextLink";
 import { getFeaturedAssets, getFeaturedPlugins, requirementBadges } from "@/data/catalog";
 import { resolvedHeroReel } from "@/data/hero-reel";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { pageMetadata, siteJsonLd } from "@/lib/seo";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("Metadata");
+  return pageMetadata({ path: "", title: t("title"), description: t("description") });
+}
 
 /** Accueil : intention « marque » (structure-design.md § 3.1). */
 export default async function HomePage() {
@@ -30,8 +38,11 @@ export default async function HomePage() {
     </>
   );
 
+  const m = await getTranslations("Metadata");
+
   return (
     <>
+      <JsonLd data={await siteJsonLd(m("description"))} />
       {/* 1. Hero de marque */}
       <Hero
         full

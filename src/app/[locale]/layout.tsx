@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { locale } from "next/root-params";
+import { site } from "@/config/site";
 import { routing } from "@/i18n/routing";
 import { CookieConsent } from "@/components/layout/CookieConsent";
 import { Footer } from "@/components/layout/Footer";
@@ -18,7 +19,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Metadata");
-  return { title: t("title"), description: t("description") };
+  return { metadataBase: new URL(site.url), title: t("title"), description: t("description") };
 }
 
 export default async function LocaleLayout({ children }: LayoutProps<"/[locale]">) {

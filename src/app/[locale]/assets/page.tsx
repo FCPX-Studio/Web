@@ -10,10 +10,11 @@ import { Hero } from "@/components/marketing/Hero";
 import { Reveal } from "@/components/ui/Reveal";
 import { TextLink } from "@/components/ui/TextLink";
 import { getAssets } from "@/data/catalog";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("AssetsPage");
-  return { title: t("seoTitle"), description: t("seoDescription") };
+  return pageMetadata({ path: "/assets", title: t("seoTitle"), description: t("seoDescription") });
 }
 
 /** Catalogue des assets gratuits, filtrable par type (?type=title|transition|effect). */

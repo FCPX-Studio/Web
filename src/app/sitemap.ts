@@ -1,11 +1,8 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/config/site";
 import { getAssets, getPlugins } from "@/data/catalog";
 import { LEGAL_DOCS } from "@/data/legal";
 import { routing } from "@/i18n/routing";
-
-const baseUrl = site.url.replace(/\/$/, "");
-const localeUrl = (locale: string, path: string) => `${baseUrl}/${locale}${path}`;
+import { baseUrl, languageAlternates } from "@/lib/seo";
 
 /**
  * /sitemap.xml : une entrée par page et par langue, chacune avec ses variantes hreflang
@@ -26,14 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   return paths.flatMap((path) => {
-    const languages: Record<string, string> = Object.fromEntries(
-      routing.locales.map((locale) => [locale, localeUrl(locale, path)]),
-    );
-    languages["x-default"] = localeUrl(routing.defaultLocale, path);
-
-    return routing.locales.map((locale) => ({
-      url: localeUrl(locale, path),
-      alternates: { languages },
-    }));
+    const languages = languageAlternates(path, baseUrl);
+    return routing.locales.map((locale) => ({ url: `${baseUrl}/${locale}${path}`, alternates: { languages } }));
   });
 }

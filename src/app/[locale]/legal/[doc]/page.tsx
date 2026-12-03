@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { site } from "@/config/site";
 import { LEGAL_DOCS, isLegalDoc as isDoc } from "@/data/legal";
+import { pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return LEGAL_DOCS.map((doc) => ({ doc }));
@@ -18,7 +19,11 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/legal/[d
   const { doc } = await params;
   if (!isDoc(doc)) return {};
   const t = await getTranslations("Legal");
-  return { title: `${t(`docs.${doc}.title`)} — ${site.name}`, description: t(`docs.${doc}.seoDescription`) };
+  return pageMetadata({
+    path: `/legal/${doc}`,
+    title: `${t(`docs.${doc}.title`)} — ${site.name}`,
+    description: t(`docs.${doc}.seoDescription`),
+  });
 }
 
 /**

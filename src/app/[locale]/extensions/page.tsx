@@ -7,10 +7,11 @@ import { ProductCards } from "@/components/product/ProductCards";
 import { Reveal } from "@/components/ui/Reveal";
 import { TextLink } from "@/components/ui/TextLink";
 import { getPlugins } from "@/data/catalog";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Extensions");
-  return { title: t("seoTitle"), description: t("seoDescription") };
+  return pageMetadata({ path: "/extensions", title: t("seoTitle"), description: t("seoDescription") });
 }
 
 /** Catalogue des extensions : même grille symétrique que l'accueil, sans limite. */

@@ -7,10 +7,11 @@ import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { TextLink } from "@/components/ui/TextLink";
 import { site } from "@/config/site";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Contact");
-  return { title: t("seoTitle"), description: t("seoDescription") };
+  return pageMetadata({ path: "/contact", title: t("seoTitle"), description: t("seoDescription") });
 }
 
 /** Contact : adresse e-mail (mailto), sans formulaire ni backend. */
