@@ -2,13 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { site } from "@/config/site";
-
-const DOCS = ["terms", "privacy", "refunds", "notice"] as const;
-type Doc = (typeof DOCS)[number];
-const isDoc = (value: string): value is Doc => (DOCS as readonly string[]).includes(value);
+import { LEGAL_DOCS, isLegalDoc as isDoc } from "@/data/legal";
 
 export function generateStaticParams() {
-  return DOCS.map((doc) => ({ doc }));
+  return LEGAL_DOCS.map((doc) => ({ doc }));
 }
 
 /**
