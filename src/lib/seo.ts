@@ -18,6 +18,18 @@ export function absoluteUrl(path: string) {
 /** Image de partage par défaut (1200×630), servie par app/og.png/route.tsx. */
 export const DEFAULT_OG_IMAGE = { url: "/og.png", width: 1200, height: 630 };
 
+/** Image de partage : import statique, image déjà dimensionnée, ou chemin /public / média R2. */
+export type ShareImage = StaticImageData | { url: string; width: number; height: number } | string;
+
+/** Image de partage d'une extension (icône sur fond accent), servie par app/og/extensions/[slug]/route.tsx. */
+export const extensionShareImage = (slug: string): ShareImage => ({ ...DEFAULT_OG_IMAGE, url: `/og/extensions/${slug}` });
+
+function resolveShareImage(image: ShareImage) {
+  if (typeof image === "string") return { url: mediaHref(image) };
+  if ("src" in image) return { url: image.src, width: image.width, height: image.height };
+  return image;
+}
+
 const OG_LOCALES: Record<Locale, string> = { en: "en_US", fr: "fr_FR" };
 
 /**
@@ -36,7 +48,7 @@ type PageSeo = {
   title: string;
   description: string;
   /** Image de partage (import statique, chemin /public ou média R2). Image par défaut sinon. */
-  image?: StaticImageData | string;
+  image?: ShareImage;
 };
 
 /**
@@ -47,12 +59,7 @@ type PageSeo = {
 export async function pageMetadata({ path, title, description, image }: PageSeo): Promise<Metadata> {
   const locale = (await getLocale()) as Locale;
   const url = `/${locale}${path}`;
-  const ogImage =
-    image === undefined
-      ? DEFAULT_OG_IMAGE
-      : typeof image === "string"
-        ? { url: mediaHref(image) }
-        : { url: image.src, width: image.width, height: image.height };
+  const ogImage = image === undefined ? DEFAULT_OG_IMAGE : resolveShareImage(image);
 
   return {
     title,
@@ -80,7 +87,7 @@ type ProductSchemaInput = {
   description: string;
   path: string;
   category: string;
-  image?: StaticImageData | string;
+  image?: ShareImage;
   commercial: Commercial;
 };
 
@@ -88,7 +95,7 @@ type ProductSchemaInput = {
 export async function productJsonLd({ name, description, path, category, image, commercial }: ProductSchemaInput) {
   const locale = await getLocale();
   const url = absoluteUrl(`/${locale}${path}`);
-  const imageUrl = image === undefined ? undefined : absoluteUrl(typeof image === "string" ? mediaHref(image) : image.src);
+  const imageUrl = image === undefined ? undefined : absoluteUrl(resolveShareImage(image).url);
   const offers = paidLicenses(commercial).map((license) => ({
     "@type": "Offer",
     name: license.name,

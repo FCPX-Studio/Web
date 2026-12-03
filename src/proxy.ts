@@ -5,6 +5,6 @@ import { routing } from "./i18n/routing";
 export default createMiddleware(routing);
 
 export const config = {
-  // Exclut l'API, les fichiers internes de Next et les fichiers statiques.
-  matcher: "/((?!api|_next|_vercel|.*\\..*).*)",
+  // Exclut l'API, les images de partage (/og/…), les fichiers internes de Next et les fichiers statiques.
+  matcher: "/((?!api|og/|_next|_vercel|.*\\..*).*)",
 };
