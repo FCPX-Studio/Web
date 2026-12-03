@@ -7,6 +7,7 @@ import { AssetPreview } from "@/components/asset/AssetCards";
 import { AssetItems } from "@/components/asset/AssetItems";
 import { BuyButton } from "@/components/commerce/BuyButton";
 import { buyLabel } from "@/components/commerce/labels";
+import { PriceText } from "@/components/commerce/Price";
 import { SectionHeading } from "@/components/marketing/SectionHeading";
 import { SpecsTable } from "@/components/marketing/SpecsTable";
 import { Steps } from "@/components/marketing/Steps";
@@ -96,7 +97,7 @@ export default async function AssetPage({ params }: PageProps<"/[locale]/assets/
               ))}
             </ul>
             <div className="flex flex-wrap items-center gap-x-8 gap-y-4 pt-3">
-              <BuyButton priceId={license?.paddle_price_id}>{license && license.price > 0 ? buyLabel(license, c, locale) : c("download")}</BuyButton>
+              <BuyButton priceId={license?.paddle_price_id}>{license && license.price > 0 ? <PriceText text={buyLabel(license, c, locale)} license={license} locale={locale} /> : c("download")}</BuyButton>
               <a href="#included" className="link-chevron">
                 {t("seeIncluded")}
               </a>

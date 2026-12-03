@@ -57,13 +57,32 @@ export function buyLabelKind(license: ProductLicense): BuyLabelKind {
 
 /** Prix d'une licence dans la langue du site, sans décimales inutiles (« 79 € », « €79 », « €49.50 »). */
 export function formatPrice(license: Pick<ProductLicense, "price" | "currency_code">, locale: string) {
+  return priceFormat(license, locale).format(license.price / 100);
+}
+
+/**
+ * Même prix découpé en morceaux : `cents` = séparateur décimal + centimes (« .95 », « ,95 »),
+ * à afficher en plus petit. Leur concaténation donne exactement `formatPrice`.
+ */
+export function formatPriceParts(license: Pick<ProductLicense, "price" | "currency_code">, locale: string) {
+  const parts: { text: string; cents: boolean }[] = [];
+  for (const part of priceFormat(license, locale).formatToParts(license.price / 100)) {
+    const cents = part.type === "decimal" || part.type === "fraction";
+    const last = parts.at(-1);
+    if (last && last.cents === cents) last.text += part.value;
+    else parts.push({ text: part.value, cents });
+  }
+  return parts;
+}
+
+function priceFormat(license: Pick<ProductLicense, "price" | "currency_code">, locale: string) {
   const whole = license.price % 100 === 0;
   return new Intl.NumberFormat(locale, {
     style: "currency",
     currency: license.currency_code,
     minimumFractionDigits: whole ? 0 : 2,
     maximumFractionDigits: 2,
-  }).format(license.price / 100);
+  });
 }
 
 const sizeUnits = [

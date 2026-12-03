@@ -11,7 +11,7 @@ export type ProductCardProps = {
   tagline: string;
   description: string;
   /** Prix déjà formaté pour la locale (ex. « 79 € »). */
-  price?: string;
+  price?: ReactNode;
   /** Couleur propre au produit (eyebrow, halo, reflet de bordure). */
   accent: string;
   /** Vidéo ou image ; placeholder par défaut. */

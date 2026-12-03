@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { buyLabelKind, downloadHref, fileExtension, formatPrice, localizedSize, mainLicense, mergeCatalog, paidLicenses, trialLicense } from "./commerce";
+import { buyLabelKind, downloadHref, fileExtension, formatPrice, formatPriceParts, localizedSize, mainLicense, mergeCatalog, paidLicenses, trialLicense } from "./commerce";
 import type { DataProduct, ProductLicense } from "./types";
 
 /** Intl sépare nombre et unité par une espace insécable (fine en français). */
@@ -87,6 +87,27 @@ describe("formatPrice", () => {
     expect(plain(formatPrice({ price: 4950, currency_code: "USD" }, "en"))).toBe("$49.50");
     expect(plain(formatPrice({ price: 4950, currency_code: "EUR" }, "fr"))).toBe("49,50 €");
     expect(plain(formatPrice({ price: 0, currency_code: "EUR" }, "en"))).toBe("€0");
+  });
+});
+
+describe("formatPriceParts", () => {
+  const cents = (price: number, currency_code: string, locale: string) =>
+    formatPriceParts({ price, currency_code }, locale)
+      .filter((p) => p.cents)
+      .map((p) => p.text)
+      .join("");
+
+  it("isolates the decimal separator and cents", () => {
+    expect(cents(3995, "USD", "en")).toBe(".95");
+    expect(cents(3995, "USD", "fr")).toBe(",95");
+    expect(cents(7900, "EUR", "en")).toBe("");
+  });
+
+  it("joins back to formatPrice", () => {
+    for (const locale of ["en", "fr"]) {
+      const license = { price: 3995, currency_code: "USD" };
+      expect(formatPriceParts(license, locale).map((p) => p.text).join("")).toBe(formatPrice(license, locale));
+    }
   });
 });
 

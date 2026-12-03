@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { BuyButton } from "@/components/commerce/BuyButton";
 import { buyLabel, licenseTerms } from "@/components/commerce/labels";
+import { Price, PriceText } from "@/components/commerce/Price";
 import { ProductSubnav } from "@/components/layout/ProductSubnav";
 import { Section } from "@/components/layout/Section";
 import { BeforeAfter, BenefitStats } from "@/components/marketing/BeforeAfter";
@@ -63,7 +64,8 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/exten
   const paid = paidLicenses(product);
   const trial = trialLicense(product);
   const price = main && formatPrice(main, locale);
-  const heroLabel = !main ? c("buy") : paid.length > 1 && main.price > 0 ? t("buyFromPrice", { price: price! }) : buyLabel(main, c, locale);
+  const heroText = !main ? c("buy") : paid.length > 1 && main.price > 0 ? t("buyFromPrice", { price: price! }) : buyLabel(main, c, locale);
+  const heroLabel = main ? <PriceText text={heroText} license={main} locale={locale} /> : heroText;
   const lifetime = main?.life_duration_days == null;
   const req = product.requirements;
   const accent = { "--product-accent": product.accent } as CSSProperties;
@@ -81,7 +83,9 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/exten
         ) : (
           <ul className="space-y-1">
             {paid.map((l) => (
-              <li key={l.paddle_price_id}>{t("spec.licenseOption", { name: l.name, price: formatPrice(l, locale), terms: licenseTerms(l, t) })}</li>
+              <li key={l.paddle_price_id}>
+                <PriceText text={t("spec.licenseOption", { name: l.name, price: formatPrice(l, locale), terms: licenseTerms(l, t) })} license={l} locale={locale} />
+              </li>
             ))}
           </ul>
         ),
@@ -286,9 +290,9 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/exten
         lead={content.closing?.text ?? content.summary}
         actions={
           <div className="flex w-full flex-col items-center gap-6">
-            {paid.length <= 1 && price && (
+            {paid.length <= 1 && main && (
               <p className="text-[21px] font-semibold tracking-tight">
-                {price}
+                <Price license={main} locale={locale} />
                 <small className="block text-xs font-normal text-fg-muted">
                   {lifetime ? `${c("oneTimeLifetime")} · ` : ""}
                   {c("vatNote")}
@@ -297,12 +301,14 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/exten
             )}
             <div className="flex flex-wrap items-center justify-center gap-4">
               {paid.length === 1 && (
-                <BuyButton priceId={paid[0].paddle_price_id}>{paid[0].price > 0 ? c("buyProduct", { name: product.name }) : buyLabel(paid[0], c, locale)}</BuyButton>
+                <BuyButton priceId={paid[0].paddle_price_id}>
+                  {paid[0].price > 0 ? c("buyProduct", { name: product.name }) : <PriceText text={buyLabel(paid[0], c, locale)} license={paid[0]} locale={locale} />}
+                </BuyButton>
               )}
               {paid.length > 1 &&
                 paid.map((l) => (
                   <BuyButton key={l.paddle_price_id} priceId={l.paddle_price_id}>
-                    {t("buyLicense", { name: l.name, price: formatPrice(l, locale) })}
+                    <PriceText text={t("buyLicense", { name: l.name, price: formatPrice(l, locale) })} license={l} locale={locale} />
                   </BuyButton>
                 ))}
               {trial && (
