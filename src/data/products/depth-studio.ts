@@ -27,7 +27,7 @@ export const depthStudio: PluginEntry = {
       benefit: {
         title: "No rotoscoping. No depth camera.",
         text: "Depth Studio reads the depth of any regular video, so separating a subject from its background becomes second nature.",
-        youtube: "jNQXAC9IVRw", // TODO : vidéo d'exemple (« Me at the zoo »), à remplacer par la vraie démo
+        youtube: "wIpFk6F9g40",
       },
       useCases: [
         { icon: "layers", title: "Subject and background", text: "Isolate the foreground or the background to treat each one separately." },
@@ -98,7 +98,7 @@ export const depthStudio: PluginEntry = {
       benefit: {
         title: "Sans rotoscopie. Sans caméra de profondeur.",
         text: "Depth Studio lit la profondeur de n'importe quelle vidéo classique : séparer un sujet de son arrière-plan devient un geste naturel.",
-        youtube: "jNQXAC9IVRw", // TODO : vidéo d'exemple (« Me at the zoo »), à remplacer par la vraie démo
+        youtube: "wIpFk6F9g40",
       },
       useCases: [
         { icon: "layers", title: "Sujet et arrière-plan", text: "Isolez le premier plan ou l'arrière-plan pour traiter chacun séparément." },

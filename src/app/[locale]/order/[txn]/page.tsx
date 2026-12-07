@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("seoTitle"), robots: { index: false, follow: false } };
 }
 
-/** Infos d'affichage de chaque produit du catalogue, par bundle ID (nom, slug, couleur, lien de téléchargement). */
+/** Infos d'affichage de chaque produit du catalogue, par bundle ID (nom, slug, couleur, icône ou cover, lien de téléchargement). */
 async function orderCatalog(): Promise<OrderCatalog> {
   const [plugins, assets] = await Promise.all([getPlugins(), getAssets()]);
   const files = (path: string) => ({ extension: fileExtension(path), download: downloadHref(path) });
@@ -27,7 +27,7 @@ async function orderCatalog(): Promise<OrderCatalog> {
     ]),
     ...assets.map((a) => [
       a.bundleId,
-      { name: a.name, href: `/assets/${a.slug}`, accent: "#30d158", ...files(a.version.download_path) },
+      { name: a.name, href: `/assets/${a.slug}`, accent: "#30d158", cover: a.cover, ...files(a.version.download_path) },
     ]),
   ]);
 }

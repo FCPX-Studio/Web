@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
+import type { StaticImageData } from "next/image";
 import { useFormatter, useTranslations } from "next-intl";
 import { DownloadPanel } from "@/components/commerce/DownloadPanel";
 import { Steps } from "@/components/marketing/Steps";
@@ -10,7 +11,7 @@ import { TextLink } from "@/components/ui/TextLink";
 import { claimOrder, readSecret, TXN_PATTERN, type ClaimedItem, type ClaimResult } from "@/lib/claim";
 
 /** Infos d'affichage d'un produit, par bundle ID (catalogue fusionné, côté serveur). `download` : lien direct R2. */
-export type OrderCatalog = Record<string, { name: string; href: string; accent: string; icon?: string; extension: string; download: string }>;
+export type OrderCatalog = Record<string, { name: string; href: string; accent: string; icon?: string; cover?: StaticImageData; extension: string; download: string }>;
 
 type State = { status: "loading" } | { status: "email" } | ClaimResult;
 
@@ -93,7 +94,9 @@ function OrderLicenses({ items, catalog }: { items: ClaimedItem[]; catalog: Orde
         {[...products].map(([bundleId, lines]) => {
           const info = catalog[bundleId];
           const product = lines[0].product;
-          const meta = [product.version && `${c("version")} ${product.version}`, ...new Set(lines.map((l) => l.license.name)), info?.extension]
+          const version = product.version && `${c("version")} ${product.version}`;
+          // Asset : « Asset · Version 1.0.0 » (pas de licence à afficher).
+          const meta = (product.type === "asset" ? [c("asset"), version] : [version, ...new Set(lines.map((l) => l.license.name)), info?.extension])
             .filter(Boolean)
             .join(" · ");
           return (
@@ -105,12 +108,15 @@ function OrderLicenses({ items, catalog }: { items: ClaimedItem[]; catalog: Orde
               downloadLabel={c("download")}
               accent={info?.accent ?? "#30d158"}
               icon={info?.icon}
+              cover={info?.cover}
             >
-              <div className="space-y-3">
-                {lines.map((line) => (
-                  <LineStatus key={line.paddle_item_id} item={line} />
-                ))}
-              </div>
+              {product.type !== "asset" && (
+                <div className="space-y-3">
+                  {lines.map((line) => (
+                    <LineStatus key={line.paddle_item_id} item={line} />
+                  ))}
+                </div>
+              )}
               {product.type === "asset" && info && (
                 <TextLink href={`${info.href}#install`} className="text-sm">
                   {t("installGuide")}

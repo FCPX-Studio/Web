@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Image, { type StaticImageData } from "next/image";
 import { buttonClass } from "@/components/ui/Button";
 import { AppIcon } from "@/components/ui/StatusIcons";
 
@@ -13,6 +14,7 @@ export function DownloadPanel({
   downloadLabel,
   accent,
   icon,
+  cover,
   children,
 }: {
   name: string;
@@ -24,12 +26,18 @@ export function DownloadPanel({
   accent: string;
   /** Icône d'application fournie (voir `extensionIcon`). */
   icon?: string;
+  /** Cover d'un asset (16:10), affichée à la place de l'icône. */
+  cover?: StaticImageData;
   children?: ReactNode;
 }) {
   return (
     <div className="mx-auto w-full max-w-[640px] space-y-4 rounded-[var(--radius-card)] bg-card p-5 text-left sm:p-6">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-        <AppIcon src={icon} accent={accent} className="size-12 shrink-0 rounded-xl" />
+        {cover ? (
+          <Image src={cover} alt="" sizes="77px" placeholder="blur" className="aspect-[16/10] h-12 w-auto shrink-0 rounded-lg object-cover" />
+        ) : (
+          <AppIcon src={icon} accent={accent} className="size-12 shrink-0 rounded-xl" />
+        )}
         <div className="min-w-0 flex-1">
           <p className="truncate text-lg font-semibold">{name}</p>
           <p className="text-sm text-fg-muted">{meta}</p>
