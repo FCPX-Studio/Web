@@ -1,6 +1,7 @@
 "use client";
 
 import { CheckoutEventNames, initializePaddle, type Paddle } from "@paddle/paddle-js";
+import { localPricesFromPreview, type LocalPrice } from "@/data/commerce";
 import { bindPendingSecret, createClaim, storePendingSecret } from "./claim";
 
 /*
@@ -65,4 +66,49 @@ export async function openCheckout(priceId: string, locale: string): Promise<boo
     settings: { displayMode: "overlay", locale, allowLogout: false },
   });
   return true;
+}
+
+/* ---------------- Prix dans la devise du visiteur ---------------- */
+
+/** Cache de session : un seul appel PricePreview par prix et par visite (pays du visiteur). */
+const localPricesKey = "fcpx:local-prices";
+const localPricesTtl = 60 * 60 * 1000;
+
+function readLocalPrices(): Record<string, LocalPrice> {
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(localPricesKey) ?? "null") as { at: number; prices: Record<string, LocalPrice> } | null;
+    return cached && Date.now() - cached.at < localPricesTtl ? cached.prices : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeLocalPrices(prices: Record<string, LocalPrice>) {
+  try {
+    sessionStorage.setItem(localPricesKey, JSON.stringify({ at: Date.now(), prices }));
+  } catch {
+    // Stockage indisponible (navigation privée, quota) : on refera l'appel à la prochaine page.
+  }
+}
+
+/**
+ * Prix des `pri_…` dans la devise du visiteur (pays déduit de son IP par Paddle), via
+ * `Paddle.PricePreview` et le token client : un appel groupé, limité par IP du visiteur.
+ * En cas d'échec (bloqueur, réseau, pas de token), les prix absents restent ceux du serveur.
+ */
+export async function previewPrices(priceIds: string[]): Promise<Record<string, LocalPrice>> {
+  const cached = readLocalPrices();
+  const missing = priceIds.filter((id) => !cached[id]);
+  if (!missing.length) return cached;
+  const paddle = await loadPaddle();
+  if (!paddle) return cached;
+  try {
+    const { data } = await paddle.PricePreview({ items: missing.map((priceId) => ({ priceId, quantity: 1 })) });
+    const prices = { ...readLocalPrices(), ...localPricesFromPreview(data) };
+    writeLocalPrices(prices);
+    return prices;
+  } catch (error) {
+    console.error("[paddle] price preview failed", error);
+    return cached;
+  }
 }

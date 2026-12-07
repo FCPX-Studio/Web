@@ -5,6 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { locale } from "next/root-params";
 import { site } from "@/config/site";
 import { routing } from "@/i18n/routing";
+import { LocalPriceProvider } from "@/components/commerce/LocalPriceProvider";
 import { CookieConsent } from "@/components/layout/CookieConsent";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -33,10 +34,12 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
     >
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider>
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
-          <CookieConsent />
+          <LocalPriceProvider>
+            <Header />
+            <main className="flex-1">{children}</main>
+            <Footer />
+            <CookieConsent />
+          </LocalPriceProvider>
         </NextIntlClientProvider>
       </body>
     </html>

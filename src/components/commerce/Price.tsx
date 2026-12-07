@@ -1,14 +1,22 @@
+"use client";
+
 import { Fragment } from "react";
 import { formatPrice, formatPriceParts } from "@/data/commerce";
 import type { ProductLicense } from "@/data/types";
+import { useLocalPrice } from "./LocalPriceProvider";
 
-type PriceProps = { license: Pick<ProductLicense, "price" | "currency_code">; locale: string };
+type PriceProps = { license: Pick<ProductLicense, "price" | "currency_code" | "paddle_price_id">; locale: string };
 
-/** Prix formaté, centimes (et séparateur décimal) en plus petit : $39.95 → $39<small>.95</small>. */
+/**
+ * Prix formaté, centimes (et séparateur décimal) en plus petit : $39.95 → $39<small>.95</small>.
+ * Rendu d'abord avec le prix du serveur, puis dans la devise du visiteur une fois connue
+ * (Paddle PricePreview, voir LocalPriceProvider). Un prix gratuit n'est jamais localisé.
+ */
 export function Price({ license, locale }: PriceProps) {
+  const local = useLocalPrice(license.paddle_price_id, license.price > 0);
   return (
     <span className="whitespace-nowrap">
-      {formatPriceParts(license, locale).map((part, i) =>
+      {formatPriceParts(local ?? license, locale).map((part, i) =>
         part.cents ? (
           <span key={i} className="price-cents">
             {part.text}

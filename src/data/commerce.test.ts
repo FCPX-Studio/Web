@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { buyLabelKind, downloadHref, fileExtension, formatPrice, formatPriceParts, localizedSize, mainLicense, mergeCatalog, paidLicenses, trialLicense } from "./commerce";
+import { buyLabelKind, downloadHref, fileExtension, formatPrice, formatPriceParts, localPricesFromPreview, localizedSize, mainLicense, mergeCatalog, paidLicenses, trialLicense } from "./commerce";
 import type { DataProduct, ProductLicense } from "./types";
 
 /** Intl sépare nombre et unité par une espace insécable (fine en français). */
@@ -139,5 +139,28 @@ describe("links and files", () => {
     expect(fileExtension("trim-assist/TrimAssist-1.2.0.pkg")).toBe(".pkg");
     expect(fileExtension("light_leaks/FCPX Light Leaks Studio.zip")).toBe(".zip");
     expect(fileExtension("dir.v2/README")).toBe("");
+  });
+});
+
+describe("localPricesFromPreview", () => {
+  const preview = (currencyCode: string, total: string, quantity = 1) => ({
+    currencyCode,
+    details: { lineItems: [{ price: { id: "pri_paid" }, quantity, totals: { total } }] },
+  });
+
+  it("garde les centimes tels quels (EUR, TTC)", () => {
+    const local = localPricesFromPreview(preview("EUR", "3675"));
+    expect(local).toEqual({ pri_paid: { price: 3675, currency_code: "EUR" } });
+    expect(plain(formatPrice(local.pri_paid, "fr"))).toBe("36,75 €");
+  });
+
+  it("ramène les devises sans centimes en unités mineures (JPY)", () => {
+    const local = localPricesFromPreview(preview("JPY", "6403"));
+    expect(local.pri_paid).toEqual({ price: 640300, currency_code: "JPY" });
+    expect(formatPrice(local.pri_paid, "en")).toBe("¥6,403");
+  });
+
+  it("donne le prix unitaire si la quantité est supérieure à 1", () => {
+    expect(localPricesFromPreview(preview("USD", "7990", 2)).pri_paid.price).toBe(3995);
   });
 });

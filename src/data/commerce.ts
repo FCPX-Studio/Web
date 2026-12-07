@@ -53,6 +53,31 @@ export function buyLabelKind(license: ProductLicense): BuyLabelKind {
   return license.price === 0 ? "free" : "buy";
 }
 
+/* ---------------- Prix localisés (Paddle PricePreview) ---------------- */
+
+/** Prix dans la devise du visiteur, même convention que `ProductLicense` (unités mineures). */
+export type LocalPrice = Pick<ProductLicense, "price" | "currency_code">;
+
+/** Devises sans centimes chez Paddle : leurs montants sont en unités entières (« 6403 » = ¥6,403). */
+const zeroDecimalCurrencies = new Set(["JPY", "KRW"]);
+
+/**
+ * Réponse de `Paddle.PricePreview` → prix localisé par `pri_…`, TTC (`totals.total`, ce que
+ * le checkout facturera). Les montants sont ramenés en centimes, comme ceux de DataAPI.
+ */
+export function localPricesFromPreview(data: {
+  currencyCode: string;
+  details: { lineItems: { price: { id: string }; quantity: number; totals: { total: string } }[] };
+}): Record<string, LocalPrice> {
+  const factor = zeroDecimalCurrencies.has(data.currencyCode) ? 100 : 1;
+  const prices: Record<string, LocalPrice> = {};
+  for (const item of data.details.lineItems) {
+    const total = Number(item.totals.total) / (item.quantity || 1);
+    if (Number.isFinite(total)) prices[item.price.id] = { price: Math.round(total * factor), currency_code: data.currencyCode };
+  }
+  return prices;
+}
+
 /* ---------------- Formats ---------------- */
 
 /** Prix d'une licence dans la langue du site, sans décimales inutiles (« 79 € », « €79 », « €49.50 »). */
