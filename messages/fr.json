@@ -480,7 +480,7 @@
               "Commandes : Paddle nous transmet votre nom, votre adresse e-mail, votre pays, le numéro de commande, les produits achetés et les licences émises. Nous ne recevons jamais vos coordonnées bancaires.",
               "Licences : lors de l’activation d’un produit, nous enregistrons la clé de licence, un identifiant anonyme du Mac, les versions du produit et de macOS, et la date d’activation.",
               "Support : les messages que vous nous envoyez et les informations qu’ils contiennent.",
-              "Site : avec votre consentement, Google Analytics collecte des informations sur votre visite (pages consultées, type de navigateur et d’appareil, localisation approximative déduite de l’adresse IP, provenance) au moyen de cookies. Nous n’utilisons pas ces données pour vous identifier."
+              "Site : avec votre consentement, Google Analytics collecte des informations sur votre visite (pages consultées, type de navigateur et d’appareil, localisation approximative déduite de l’adresse IP, provenance, ainsi que le fait d’avoir ouvert un paiement ou acheté un produit, avec le produit et son prix, mais aucune information de paiement) au moyen de cookies. Nous n’utilisons pas ces données pour vous identifier."
             ]
           },
           {

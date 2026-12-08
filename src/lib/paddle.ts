@@ -1,8 +1,9 @@
 "use client";
 
-import { CheckoutEventNames, initializePaddle, type Paddle } from "@paddle/paddle-js";
+import { CheckoutEventNames, initializePaddle, type CheckoutEventsData, type Paddle } from "@paddle/paddle-js";
 import { localPricesFromPreview, type LocalPrice } from "@/data/commerce";
 import { bindPendingSecret, createClaim, storePendingSecret } from "./claim";
+import { getSavedConsent } from "./consent";
 
 /*
  * Checkout Paddle (overlay), même flux pour tout prix : payant, essai ou gratuit, extension ou asset.
@@ -18,6 +19,35 @@ export const checkoutEnabled = Boolean(token);
 /** Langue du site au moment de l'ouverture du checkout (pour l'URL de la page de commande). */
 let checkoutLocale = "en";
 let paddlePromise: Promise<Paddle | undefined> | undefined;
+
+/* ---------------- Mesure d'audience (GA4 e-commerce) ---------------- */
+
+type Gtag = (command: "event", name: string, params: Record<string, unknown>) => void;
+
+/**
+ * Événement GA4 e-commerce depuis les données du checkout Paddle (montants en unités, pas en centimes).
+ * Rien n'est envoyé sans consentement : gtag n'existe que si GA a été chargé après acceptation.
+ * Aucune information de paiement ni donnée client ; value = hors taxes (recommandation GA4).
+ */
+function trackCheckout(name: "begin_checkout" | "purchase", data: CheckoutEventsData) {
+  const gtag = (window as unknown as { gtag?: Gtag }).gtag;
+  if (!gtag || getSavedConsent() !== "granted") return;
+  const { totals } = data;
+  gtag("event", name, {
+    currency: data.currency_code,
+    value: totals.total - totals.tax,
+    ...(name === "purchase" && { transaction_id: data.transaction_id, tax: totals.tax }),
+    items: data.items.map((item) => ({
+      item_id: item.product.id,
+      item_name: item.product.name,
+      item_variant: item.price_name ?? undefined,
+      price: (item.totals.total - item.totals.tax) / item.quantity,
+      quantity: item.quantity,
+    })),
+    // La page quitte aussitôt (redirection vers la commande) : envoi via sendBeacon.
+    transport_type: "beacon",
+  });
+}
 
 function onCheckoutCompleted(paddle: Paddle | undefined, txn: string) {
   bindPendingSecret(txn);
@@ -39,7 +69,11 @@ export function loadPaddle(): Promise<Paddle | undefined> {
     token,
     environment,
     eventCallback: (event) => {
+      if (event.name === CheckoutEventNames.CHECKOUT_LOADED && event.data) {
+        trackCheckout("begin_checkout", event.data);
+      }
       if (event.name === CheckoutEventNames.CHECKOUT_COMPLETED && event.data?.transaction_id) {
+        trackCheckout("purchase", event.data);
         void paddlePromise?.then((paddle) => onCheckoutCompleted(paddle, event.data!.transaction_id));
       }
     },

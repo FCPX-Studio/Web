@@ -480,7 +480,7 @@
               "Orders: Paddle shares with us your name, email address, country, order number, the products purchased and the licenses issued. We never receive your card or bank details.",
               "Licenses: when you activate a product, we record the license key, an anonymous identifier of the Mac, the product and macOS versions, and the activation date.",
               "Support: the messages you send us and the information they contain.",
-              "Website: with your consent, Google Analytics collects information about your visit (pages viewed, browser and device type, approximate location based on IP, traffic source) using cookies. We do not use this data to identify you."
+              "Website: with your consent, Google Analytics collects information about your visit (pages viewed, browser and device type, approximate location based on IP, traffic source, and whether you started a checkout or bought a product, with the product and its price, but no payment details) using cookies. We do not use this data to identify you."
             ]
           },
           {
