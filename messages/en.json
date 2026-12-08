@@ -609,9 +609,10 @@
   },
   "Cookies": {
     "label": "Cookie consent",
-    "text": "We use Google Analytics cookies to understand how the site is used. Nothing is set unless you accept.",
+    "title": "Want a cookie?",
+    "text": "Only for analytics, to see how the site is used and what sells. Never for ads.",
     "learnMore": "Learn more",
-    "accept": "Accept",
-    "decline": "Decline"
+    "accept": "Sure",
+    "decline": "No thanks"
   }
 }

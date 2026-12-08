@@ -27,7 +27,12 @@ export default async function ContactPage() {
         title={t("title")}
         lead={t("lead")}
         actions={
-          <a href={`mailto:${site.contactEmail}`} className={buttonClass("primary")}>
+          <a
+            href={`mailto:${site.contactEmail}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={buttonClass("primary")}
+          >
             <Icon name="mail" className="size-5" />
             {site.contactEmail}
           </a>

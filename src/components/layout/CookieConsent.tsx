@@ -5,6 +5,7 @@ import { useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { buttonClass } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
 import { gaId, getConsent, getSavedConsent, reopenConsent, setConsent, subscribe } from "@/lib/consent";
 
 /** Côté serveur : rien d'affiché (le choix n'est connu que dans le navigateur). */
@@ -37,19 +38,27 @@ export function CookieConsent() {
         <div
           role="dialog"
           aria-label={t("label")}
-          className="fixed inset-x-3 bottom-3 z-50 rounded-2xl border border-border bg-card p-4 text-sm text-fg-muted shadow-lg sm:left-auto sm:right-4 sm:bottom-4 sm:max-w-sm"
+          className="fixed inset-x-3 bottom-3 z-50 rounded-2xl border border-border bg-card/75 p-4 text-sm text-fg-muted shadow-lg backdrop-blur-xl backdrop-saturate-[1.8] sm:left-auto sm:right-4 sm:bottom-4 sm:max-w-sm"
         >
-          <p>
-            {t("text")}{" "}
-            <Link href="/legal/privacy" className="text-fg underline">
-              {t("learnMore")}
-            </Link>
-          </p>
-          <div className="mt-3 flex gap-2">
-            <button type="button" onClick={() => setConsent("denied")} className={buttonClass("secondary", "sm", "flex-1")}>
+          <div className="flex gap-4">
+            <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-bg-subtle/70 text-accent">
+              <Icon name="cookie" className="size-9" />
+            </div>
+            <div>
+              <p className="font-semibold text-fg">{t("title")}</p>
+              <p className="mt-1">
+                {t("text")}{" "}
+                <Link href="/legal/privacy" className="text-fg underline">
+                  {t("learnMore")}
+                </Link>
+              </p>
+            </div>
+          </div>
+          <div className="mt-4 flex items-center justify-end gap-5">
+            <button type="button" onClick={() => setConsent("denied")} className="link-chevron cursor-pointer">
               {t("decline")}
             </button>
-            <button type="button" onClick={() => setConsent("granted")} className={buttonClass("primary", "sm", "flex-1")}>
+            <button type="button" onClick={() => setConsent("granted")} className={buttonClass("primary", "sm")}>
               {t("accept")}
             </button>
           </div>
