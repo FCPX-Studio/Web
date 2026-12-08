@@ -609,9 +609,10 @@
   },
   "Cookies": {
     "label": "Consentement aux cookies",
-    "text": "Nous utilisons des cookies Google Analytics pour comprendre l’utilisation du site. Rien n’est déposé sans votre accord.",
+    "title": "Un petit cookie ?",
+    "text": "Uniquement pour la mesure d’audience, pour comprendre l’utilisation du site et les ventes. Jamais de publicité.",
     "learnMore": "En savoir plus",
-    "accept": "Accepter",
-    "decline": "Refuser"
+    "accept": "Volontiers",
+    "decline": "Non merci"
   }
 }

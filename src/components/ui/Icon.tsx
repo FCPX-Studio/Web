@@ -50,6 +50,15 @@ const paths = {
       <path d="M5 15V6a2 2 0 0 1 2-2h8" />
     </>
   ),
+  cookie: (
+    <>
+      <path d="M21 12.5A9 9 0 1 1 11.5 3a3 3 0 0 0 3.5 3.5 3 3 0 0 0 3 3 3 3 0 0 0 3 3z" />
+      <circle cx="8.5" cy="9.5" r=".75" fill="currentColor" />
+      <circle cx="9" cy="15" r=".75" fill="currentColor" />
+      <circle cx="14.5" cy="15.5" r=".75" fill="currentColor" />
+      <circle cx="12.5" cy="11.5" r=".5" fill="currentColor" />
+    </>
+  ),
   mail: (
     <>
       <rect x="3" y="5" width="18" height="14" rx="2" />
