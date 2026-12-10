@@ -16,9 +16,12 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("seoTitle"), robots: { index: false, follow: false } };
 }
 
-/** Infos d'affichage de chaque produit du catalogue, par bundle ID (nom, slug, couleur, icône ou cover, lien de téléchargement). */
+/**
+ * Infos d'affichage de chaque produit du catalogue, par bundle ID (nom, slug, couleur, icône ou cover, lien de téléchargement).
+ * Lu sans cache : le bouton de téléchargement doit donner la version tout juste achetée, même juste après une mise à jour.
+ */
 async function orderCatalog(): Promise<OrderCatalog> {
-  const [plugins, assets] = await Promise.all([getPlugins(), getAssets()]);
+  const [plugins, assets] = await Promise.all([getPlugins({ fresh: true }), getAssets(undefined, { fresh: true })]);
   const files = (path: string) => ({ extension: fileExtension(path), download: downloadHref(path) });
   return Object.fromEntries([
     ...plugins.map((p) => [
@@ -37,17 +40,20 @@ async function orderCatalog(): Promise<OrderCatalog> {
  * Les clés arrivent côté client depuis EventAPI, pour l'onglet qui détient le secret de claim.
  * Le HTML ne contient aucun secret ; CSP stricte sur cette route (next.config.ts).
  */
-export default async function OrderPage({ params }: PageProps<"/[locale]/order/[txn]">) {
-  const catalog = await orderCatalog();
+export default function OrderPage({ params }: PageProps<"/[locale]/order/[txn]">) {
   return (
     <section className="surface-subtle section-y min-h-[calc(100svh-var(--header-h))]">
       <div className="wrap text-center">
+        {/* Catalogue non mis en cache : lu dans le Suspense (exigé par Cache Components). */}
         <Suspense>
-          {params.then(({ txn }) => (
-            <OrderClaim txn={txn} catalog={catalog} />
-          ))}
+          <Order params={params} />
         </Suspense>
       </div>
     </section>
   );
+}
+
+async function Order({ params }: Pick<PageProps<"/[locale]/order/[txn]">, "params">) {
+  const [{ txn }, catalog] = await Promise.all([params, orderCatalog()]);
+  return <OrderClaim txn={txn} catalog={catalog} />;
 }

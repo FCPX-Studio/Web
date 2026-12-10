@@ -1,7 +1,7 @@
 import type { Locale } from "@/i18n/routing";
 import { assets } from "./assets";
 import { mergeCatalog } from "./commerce";
-import { fetchProducts } from "./data-api";
+import { fetchProducts, fetchProductsFresh } from "./data-api";
 import { plugins } from "./products";
 import type { Asset, AssetType, DataProduct, Plugin } from "./types";
 
@@ -36,8 +36,10 @@ function warnMissingContent(product: DataProduct) {
 
 /* ---------------- Extensions ---------------- */
 
-export async function getPlugins(): Promise<Plugin[]> {
-  return mergeCatalog(plugins, await fetchProducts("plugin"), warnMissingContent).sort(byOrder);
+/** `fresh` : lecture DataAPI sans cache (page de commande), voir `fetchProductsFresh`. */
+export async function getPlugins({ fresh = false } = {}): Promise<Plugin[]> {
+  const products = await (fresh ? fetchProductsFresh : fetchProducts)("plugin");
+  return mergeCatalog(plugins, products, warnMissingContent).sort(byOrder);
 }
 
 /** Extensions mises en avant sur l'accueil (la première est la carte phare), voir `pickFeatured`. */
@@ -51,8 +53,9 @@ export async function getPlugin(slug: string): Promise<Plugin | undefined> {
 
 /* ---------------- Assets ---------------- */
 
-export async function getAssets(type?: AssetType): Promise<Asset[]> {
-  const merged = mergeCatalog(assets, await fetchProducts("asset"), warnMissingContent);
+export async function getAssets(type?: AssetType, { fresh = false } = {}): Promise<Asset[]> {
+  const products = await (fresh ? fetchProductsFresh : fetchProducts)("asset");
+  const merged = mergeCatalog(assets, products, warnMissingContent);
   return merged.filter((a) => !type || a.type === type).sort(byOrder);
 }
 

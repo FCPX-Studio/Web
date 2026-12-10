@@ -18,7 +18,23 @@ export async function fetchProducts(type: ProductType): Promise<DataProduct[]> {
   "use cache";
   cacheLife({ stale: 300, revalidate: 300, expire: 86400 });
   cacheTag(CATALOG_TAG);
+  return requestProducts(type);
+}
 
+/**
+ * Même lecture, sans cache : pour la page de commande, dont le lien de téléchargement doit
+ * pointer sur la version tout juste achetée. Repli sur le cache si DataAPI ne répond pas.
+ */
+export async function fetchProductsFresh(type: ProductType): Promise<DataProduct[]> {
+  try {
+    return await requestProducts(type);
+  } catch (error) {
+    console.error(`[catalog] fresh DataAPI read failed, using the cached catalog:`, error);
+    return fetchProducts(type);
+  }
+}
+
+async function requestProducts(type: ProductType): Promise<DataProduct[]> {
   const base = process.env.DATA_API_URL;
   if (!base) throw new Error("DATA_API_URL is not set");
 
