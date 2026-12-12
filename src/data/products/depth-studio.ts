@@ -12,7 +12,7 @@ export const depthStudio: PluginEntry = {
   featured: true,
   icon: true,
   banner,
-  requirements: { fcp: "12.0", macos: "26", appleSilicon: true, intel: true, memoryGb: 16 },
+  requirements: { fcp: "12.0", macos: "26", appleSilicon: true, intel: true, memoryGb: 8 },
   media: {
     heroVideo: "Depth Studio/depth_studio_hero.mp4",
     poster: "/media/extensions/depth-studio/hero-poster.webp",
