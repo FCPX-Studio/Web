@@ -3,7 +3,7 @@ import { assets } from "./assets";
 import { mergeCatalog } from "./commerce";
 import { fetchProducts, fetchProductsFresh } from "./data-api";
 import { plugins } from "./products";
-import type { Asset, AssetType, DataProduct, Plugin } from "./types";
+import type { Asset, AssetType, DataProduct, Plugin, PluginEntry } from "./types";
 
 /*
  * Point d'accès unique aux données du catalogue (extensions et assets).
@@ -49,6 +49,14 @@ export async function getFeaturedPlugins(limit = 3): Promise<Plugin[]> {
 
 export async function getPlugin(slug: string): Promise<Plugin | undefined> {
   return (await getPlugins()).find((p) => p.slug === slug);
+}
+
+/**
+ * Contenu TS des extensions seul, sans DataAPI : pour les routes qui n'ont besoin que de leurs médias
+ * (icônes des emails, /email/icons). Une extension pas encore en vente y figure aussi.
+ */
+export function getPluginEntries(): PluginEntry[] {
+  return plugins;
 }
 
 /* ---------------- Assets ---------------- */
