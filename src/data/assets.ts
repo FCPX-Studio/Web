@@ -136,7 +136,11 @@ export const assets: AssetEntry[] = [
     order: 5,
     featured: true,
     itemCount: 15,
-    items: ["Classic", "Spring", "Earth", "Autumn", "Diamond", "Emerald", "Cold Wind", "Eclipse", "Polar", "Glacier", "Wood", "Redwood", "Sandstorm", "Sunrise", "Shadows"].map((name) => ({ name })),
+    // Rendu de chaque LUT : public/media/assets/elements-luts/items/<nom-en-kebab>.webp
+    items: ["Classic", "Spring", "Earth", "Autumn", "Diamond", "Emerald", "Cold Wind", "Eclipse", "Polar", "Glacier", "Wood", "Redwood", "Sandstorm", "Sunrise", "Shadows"].map((name) => ({
+      name,
+      preview: `/media/assets/elements-luts/items/${name.toLowerCase().replace(/ /g, "-")}.webp`,
+    })),
     install: { kind: "lut" },
     ...common,
     cover: coverElementsLuts,
