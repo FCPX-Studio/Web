@@ -14,7 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const paths = [
     "",
     "/extensions",
-    ...plugins.map((p) => `/extensions/${p.slug}`),
+    ...plugins.flatMap((p) => [`/extensions/${p.slug}`, `/extensions/${p.slug}/changelog`]),
     "/assets",
     ...assets.map((a) => `/assets/${a.slug}`),
     "/support",

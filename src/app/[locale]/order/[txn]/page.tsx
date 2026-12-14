@@ -2,7 +2,8 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { OrderClaim, type OrderCatalog } from "@/components/commerce/OrderClaim";
-import { downloadHref, fileExtension, getAssets, getPlugins } from "@/data/catalog";
+import { fileExtension, getAssets, getPlugins, versionHref } from "@/data/catalog";
+import type { VersionFile } from "@/data/types";
 import { extensionIcon } from "@/lib/media";
 
 /**
@@ -22,15 +23,18 @@ export async function generateMetadata(): Promise<Metadata> {
  */
 async function orderCatalog(): Promise<OrderCatalog> {
   const [plugins, assets] = await Promise.all([getPlugins({ fresh: true }), getAssets(undefined, { fresh: true })]);
-  const files = (path: string) => ({ extension: fileExtension(path), download: downloadHref(path) });
+  const files = (version: VersionFile) => {
+    const download = versionHref(version);
+    return { extension: download ? fileExtension(download) : "", download };
+  };
   return Object.fromEntries([
     ...plugins.map((p) => [
       p.bundleId,
-      { name: p.name, href: `/extensions/${p.slug}`, accent: p.accent, icon: extensionIcon(p), ...files(p.version.download_path) },
+      { name: p.name, href: `/extensions/${p.slug}`, accent: p.accent, icon: extensionIcon(p), ...files(p.version) },
     ]),
     ...assets.map((a) => [
       a.bundleId,
-      { name: a.name, href: `/assets/${a.slug}`, accent: "#30d158", cover: a.cover, ...files(a.version.download_path) },
+      { name: a.name, href: `/assets/${a.slug}`, accent: "#30d158", cover: a.cover, ...files(a.version) },
     ]),
   ]);
 }

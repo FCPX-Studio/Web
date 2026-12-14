@@ -189,6 +189,21 @@
       "version": "Current version"
     }
   },
+  "Changelog": {
+    "subnav": "What's new",
+    "title": "What's new",
+    "version": "Version {label}",
+    "latest": "Latest",
+    "seeAll": "All versions and downloads",
+    "downloads": "Version history and downloads",
+    "pageTitle": "Version history",
+    "pageLead": "Every {name} release, with its notes and its installer.",
+    "backToProduct": "Back to {name}",
+    "archiveNote": "Previous versions are provided as is, for compatibility with older systems. A license is still required to use them.",
+    "empty": "No version has been published yet.",
+    "seoTitle": "{name} version history — FCPX Studio",
+    "seoDescription": "Release notes and downloads of every {name} version for Final Cut Pro."
+  },
   "Asset": {
     "eyebrow": "Free · {type}",
     "seeIncluded": "See what’s included",

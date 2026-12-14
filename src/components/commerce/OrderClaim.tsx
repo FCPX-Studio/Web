@@ -10,8 +10,8 @@ import { CheckBadge } from "@/components/ui/StatusIcons";
 import { TextLink } from "@/components/ui/TextLink";
 import { claimOrder, readSecret, TXN_PATTERN, type ClaimedItem, type ClaimResult } from "@/lib/claim";
 
-/** Infos d'affichage d'un produit, par bundle ID (catalogue fusionné, côté serveur). `download` : lien direct R2. */
-export type OrderCatalog = Record<string, { name: string; href: string; accent: string; icon?: string; cover?: StaticImageData; extension: string; download: string }>;
+/** Infos d'affichage d'un produit, par bundle ID (catalogue fusionné, côté serveur). `download` : lien direct R2, absent si la version n'a pas de fichier. */
+export type OrderCatalog = Record<string, { name: string; href: string; accent: string; icon?: string; cover?: StaticImageData; extension: string; download?: string }>;
 
 type State = { status: "loading" } | { status: "email" } | ClaimResult;
 

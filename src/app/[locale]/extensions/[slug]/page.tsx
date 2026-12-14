@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
+import { Changelog } from "@/components/product/Changelog";
 import { BuyButton } from "@/components/commerce/BuyButton";
 import { buyLabel, licenseTerms } from "@/components/commerce/labels";
 import { Price, PriceText } from "@/components/commerce/Price";
@@ -25,7 +26,8 @@ import { MediaPlaceholder } from "@/components/ui/MediaPlaceholder";
 import { YouTubeVideo } from "@/components/ui/YouTubeVideo";
 import { Reveal } from "@/components/ui/Reveal";
 import { AppIcon } from "@/components/ui/StatusIcons";
-import { formatPrice, getPlugin, getPlugins, macosName, mainLicense, paidLicenses, requirementBadges, staticSlugs, trialLicense } from "@/data/catalog";
+import { TextLink } from "@/components/ui/TextLink";
+import { formatPrice, getChangelog, getPlugin, getPlugins, macosName, mainLicense, paidLicenses, requirementBadges, staticSlugs, trialLicense } from "@/data/catalog";
 import { getLocaleContent } from "@/data/content";
 import { resolvedHeroReel } from "@/data/hero-reel";
 import { extensionIcon, mediaHref } from "@/lib/media";
@@ -42,6 +44,9 @@ export async function generateStaticParams() {
  */
 export const instant = false;
 
+/** Versions affichées dans la section « Nouveautés » (les autres sur /changelog). */
+const CHANGELOG_PREVIEW = 3;
+
 export async function generateMetadata({ params }: PageProps<"/[locale]/extensions/[slug]">): Promise<Metadata> {
   const product = await getPlugin((await params).slug);
   if (!product) return {};
@@ -54,8 +59,9 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/exten
   const product = await getPlugin((await params).slug);
   if (!product) notFound();
 
-  const content = await getLocaleContent(product);
+  const [content, changelog] = await Promise.all([getLocaleContent(product), getChangelog(product)]);
   const t = await getTranslations("Product");
+  const cl = await getTranslations("Changelog");
   const c = await getTranslations("Common");
   const locale = await getLocale();
 
@@ -128,8 +134,9 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/exten
         links={[
           { href: "#overview", label: t("overview") },
           { href: "#features", label: t("features") },
-          { href: "#specs", label: t("specs") },
           { href: "#faq", label: t("faq") },
+          ...(changelog.length > 0 ? [{ href: "#changelog", label: cl("subnav") }] : []),
+          { href: "#specs", label: t("specs") },
         ]}
         action={
           <BuyButton priceId={main?.paddle_price_id} size="sm">
@@ -215,7 +222,29 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/exten
         </div>
       </Section>
 
-      {/* 5. Intégration Final Cut Pro */}
+      {/* 5. Démonstration détaillée (captures et vidéos à venir) */}
+      {content.demo && (
+        <Section tone="subtle">
+          <div className="wrap-wide">
+            <Reveal>
+              <SectionHeading title={content.demo.title ?? t("demoTitle")} className="mb-14" />
+            </Reveal>
+            <div className="grid gap-6 sm:grid-cols-2">
+              <Reveal className="sm:col-span-2">
+                <MediaPlaceholder label="Long demo video" />
+              </Reveal>
+              <Reveal>
+                <MediaPlaceholder label="Capture" />
+              </Reveal>
+              <Reveal>
+                <MediaPlaceholder label="Capture" />
+              </Reveal>
+            </div>
+          </div>
+        </Section>
+      )}
+
+      {/* 6. Intégration Final Cut Pro */}
       {content.integration && (
         <Section tone="dark" className={product.media?.integrationReel ? "overflow-x-clip" : undefined}>
           <div className="wrap-wide">
@@ -242,48 +271,9 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/exten
         </Section>
       )}
 
-      {/* 6. Démonstration détaillée (captures et vidéos à venir) */}
-      {content.demo && (
-        <Section tone="subtle">
-          <div className="wrap-wide">
-            <Reveal>
-              <SectionHeading title={content.demo.title ?? t("demoTitle")} className="mb-14" />
-            </Reveal>
-            <div className="grid gap-6 sm:grid-cols-2">
-              <Reveal className="sm:col-span-2">
-                <MediaPlaceholder label="Long demo video" />
-              </Reveal>
-              <Reveal>
-                <MediaPlaceholder label="Capture" />
-              </Reveal>
-              <Reveal>
-                <MediaPlaceholder label="Capture" />
-              </Reveal>
-            </div>
-          </div>
-        </Section>
-      )}
-
-      {/* 7. Spécifications */}
-      <Section id="specs">
-        <Reveal className="wrap">
-          <h2 className="type-h2 mb-10">{t("specsTitle")}</h2>
-          <SpecsTable rows={specs} />
-        </Reveal>
-      </Section>
-
-      {/* 8. FAQ */}
-      {faq.length > 0 && (
-        <Section tone="subtle" id="faq">
-          <Reveal className="wrap">
-            <h2 className="type-h2 mb-10">{t("faqTitle")}</h2>
-            <Faq items={faq} />
-          </Reveal>
-        </Section>
-      )}
-
-      {/* 9. CTA final : toutes les licences, et seul endroit avec le bouton d'essai */}
+      {/* 7. CTA final : toutes les licences, et seul endroit avec le bouton d'essai */}
       <FinalCta
+        compactTop
         accent={product.accent}
         before={<AppIcon src={extensionIcon(product)} />}
         title={content.closing?.title ?? t("closingTitle")}
@@ -321,6 +311,37 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/exten
           </div>
         }
       />
+
+      {/* 8. FAQ */}
+      {faq.length > 0 && (
+        <Section tone="subtle" id="faq">
+          <Reveal className="wrap">
+            <h2 className="type-h2 mb-10">{t("faqTitle")}</h2>
+            <Faq items={faq} />
+          </Reveal>
+        </Section>
+      )}
+
+      {/* 9. Nouveautés : les dernières versions, l'historique complet et les archives sur /changelog */}
+      {changelog.length > 0 && (
+        <Section id="changelog">
+          <Reveal className="wrap">
+            <h2 className="type-h2 mb-10">{cl("title")}</h2>
+            <Changelog entries={changelog} current={product.version.label} limit={CHANGELOG_PREVIEW} />
+            <TextLink href={`/extensions/${product.slug}/changelog`} className="mt-8 inline-block">
+              {cl(changelog.length > CHANGELOG_PREVIEW ? "seeAll" : "downloads")}
+            </TextLink>
+          </Reveal>
+        </Section>
+      )}
+
+      {/* 10. Spécifications */}
+      <Section id="specs">
+        <Reveal className="wrap">
+          <h2 className="type-h2 mb-10">{t("specsTitle")}</h2>
+          <SpecsTable rows={specs} />
+        </Reveal>
+      </Section>
     </div>
   );
 }

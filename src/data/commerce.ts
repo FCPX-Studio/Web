@@ -1,4 +1,4 @@
-import type { Commercial, DataProduct, ProductLicense } from "./types";
+import type { Commercial, DataProduct, ProductLicense, VersionFile } from "./types";
 
 /*
  * Logique pure du catalogue : fusion contenu TS + DataAPI, choix des licences, formats.
@@ -129,7 +129,7 @@ export function localizedSize(bytes: number | null | undefined, locale: string):
   }).format(value);
 }
 
-/** Extension du fichier téléchargé, ex. ".pkg". */
+/** Extension du fichier téléchargé (chemin ou URL), ex. ".pkg". */
 export function fileExtension(path: string) {
   const name = path.slice(path.lastIndexOf("/") + 1);
   const dot = name.lastIndexOf(".");
@@ -145,4 +145,13 @@ export function fileExtension(path: string) {
 export function downloadHref(downloadPath: string) {
   const path = downloadPath.split("/").map(encodeURIComponent).join("/");
   return `${process.env.NEXT_PUBLIC_DOWNLOAD_URL ?? ""}/${path}`;
+}
+
+/**
+ * Lien de téléchargement d'une version : `download_url` de DataAPI tel quel, sinon l'ancien `download_path`
+ * passé par `downloadHref()` (transition, voir `VersionFile`). undefined = aucun fichier, pas de bouton.
+ */
+export function versionHref(version: VersionFile): string | undefined {
+  if (version.download_url) return version.download_url;
+  return version.download_path ? downloadHref(version.download_path) : undefined;
 }

@@ -10,15 +10,39 @@ export type Localized<T> = Record<Locale, T>;
 /** `type` d'un produit côté DataAPI (≠ AssetType, le filtre du catalogue d'assets). */
 export type ProductType = "plugin" | "asset";
 
+/**
+ * Fichier d'une version (DataAPI). Transition : DataAPI passe de `download_path` (relatif à
+ * NEXT_PUBLIC_DOWNLOAD_URL) à `download_url` (URL publique complète). Le site accepte les deux, lus par
+ * `versionHref()` ; `download_path` disparaîtra une fois DataAPI déployé.
+ */
+export type VersionFile = {
+  /** URL publique du fichier sur R2, à lier telle quelle, ex. "https://download.fcpxstudio.shop/trim-assist/TrimAssist-1.2.0.pkg". */
+  download_url?: string;
+  /** Ancien format : relatif à NEXT_PUBLIC_DOWNLOAD_URL, ex. "trim-assist/TrimAssist-1.2.0.pkg". */
+  download_path?: string;
+};
+
 /** Version courante d'un produit (DataAPI). */
-export type ProductVersion = {
+export type ProductVersion = VersionFile & {
   /** Ex. "1.2.0". */
   label: string;
   release_date: string;
-  /** Relatif à NEXT_PUBLIC_DOWNLOAD_URL (= DOWNLOAD_STORAGE_BASE_URL de PaddleSync), ex. "trim-assist/TrimAssist-1.2.0.pkg". */
-  download_path: string;
   /** Octets, null si inconnue. */
   download_size: number | null;
+};
+
+/**
+ * Une version publiée d'un produit (DataAPI `GET /products/{bundle_id}/versions`, de la plus récente à la plus ancienne).
+ * `download_size` : optionnel tant que DataAPI ne le renvoie pas.
+ */
+export type ChangelogEntry = VersionFile & {
+  /** Ex. "1.2.0". */
+  label: string;
+  /** Notes de version en anglais, une modification par ligne. null = aucune note. */
+  description: string | null;
+  release_date: string;
+  /** Octets, null si inconnue. */
+  download_size?: number | null;
 };
 
 /** Licence en vente = prix Paddle non archivé (essais et gratuits inclus). */

@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import { cx } from "@/lib/cx";
 
 /** Appel à l'action de fin de page : titre, chapô, actions, mention. */
 export function FinalCta({
@@ -8,6 +9,7 @@ export function FinalCta({
   note,
   before,
   accent = "#2997ff",
+  compactTop,
 }: {
   title: ReactNode;
   lead?: ReactNode;
@@ -16,9 +18,13 @@ export function FinalCta({
   /** Élément au-dessus du titre (icône produit…) */
   before?: ReactNode;
   accent?: string;
+  /** Marge du haut réduite au tiers : la section suit une autre section sombre (page produit). */
+  compactTop?: boolean;
 }) {
   return (
-    <section className="surface-dark hero-glow section-y" style={{ "--product-accent": accent } as CSSProperties}>
+    <section
+      className={cx("surface-dark hero-glow", compactTop ? "pt-[calc(var(--section-y)/3)] pb-(--section-y)" : "section-y")}
+      style={{ "--product-accent": accent } as CSSProperties}>
       <div className="wrap text-center">
         {before && <div className="mb-6 flex justify-center">{before}</div>}
         <h2 className="type-h2">{title}</h2>

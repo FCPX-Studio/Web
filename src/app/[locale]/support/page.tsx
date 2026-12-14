@@ -9,7 +9,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { AppIcon } from "@/components/ui/StatusIcons";
 import { extensionIcon } from "@/lib/media";
 import { site } from "@/config/site";
-import { downloadHref, getPlugins, localizedSize } from "@/data/catalog";
+import { getPlugins, localizedSize, versionHref } from "@/data/catalog";
 import type { Locale } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/seo";
 
@@ -72,6 +72,7 @@ export default async function SupportPage() {
             <ul className="border-t border-border">
               {plugins.map((p) => {
                 const size = localizedSize(p.version.download_size, locale);
+                const href = versionHref(p.version);
                 return (
                 <li key={p.slug} className="flex flex-wrap items-center gap-x-5 gap-y-3 border-b border-border py-5">
                   <AppIcon src={extensionIcon(p)} accent={p.accent} className="size-11 rounded-xl" />
@@ -82,9 +83,11 @@ export default async function SupportPage() {
                       {size && ` · ${size}`}
                     </p>
                   </div>
-                  <a href={downloadHref(p.version.download_path)} className={buttonClass("secondary", "sm")}>
-                    {c("download")}
-                  </a>
+                  {href && (
+                    <a href={href} className={buttonClass("secondary", "sm")}>
+                      {c("download")}
+                    </a>
+                  )}
                 </li>
                 );
               })}

@@ -1,9 +1,9 @@
 import type { Locale } from "@/i18n/routing";
 import { assets } from "./assets";
 import { mergeCatalog } from "./commerce";
-import { fetchProducts, fetchProductsFresh } from "./data-api";
+import { fetchProducts, fetchProductsFresh, fetchVersions } from "./data-api";
 import { plugins } from "./products";
-import type { Asset, AssetType, DataProduct, Plugin, PluginEntry } from "./types";
+import type { Asset, AssetType, ChangelogEntry, DataProduct, Plugin, PluginEntry } from "./types";
 
 /*
  * Point d'accès unique aux données du catalogue (extensions et assets).
@@ -13,6 +13,7 @@ import type { Asset, AssetType, DataProduct, Plugin, PluginEntry } from "./types
  * joints par bundle ID. Seuls les produits présents des deux côtés sont affichés.
  */
 
+export * from "./changelog";
 export * from "./commerce";
 
 const byOrder = <T extends { order: number }>(a: T, b: T) => a.order - b.order;
@@ -57,6 +58,11 @@ export async function getPlugin(slug: string): Promise<Plugin | undefined> {
  */
 export function getPluginEntries(): PluginEntry[] {
   return plugins;
+}
+
+/** Historique des versions d'une extension (DataAPI), de la plus récente à la plus ancienne. */
+export async function getChangelog(product: { bundleId: string }): Promise<ChangelogEntry[]> {
+  return fetchVersions(product.bundleId);
 }
 
 /* ---------------- Assets ---------------- */

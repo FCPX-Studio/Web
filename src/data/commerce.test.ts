@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { buyLabelKind, downloadHref, fileExtension, formatPrice, formatPriceParts, localPricesFromPreview, localizedSize, mainLicense, mergeCatalog, paidLicenses, trialLicense } from "./commerce";
+import { buyLabelKind, downloadHref, fileExtension, formatPrice, formatPriceParts, localPricesFromPreview, localizedSize, mainLicense, mergeCatalog, paidLicenses, trialLicense, versionHref } from "./commerce";
 import type { DataProduct, ProductLicense } from "./types";
 
 /** Intl sépare nombre et unité par une espace insécable (fine en français). */
@@ -135,9 +135,20 @@ describe("links and files", () => {
     vi.unstubAllEnvs();
   });
 
-  it("reads the file extension of a download path", () => {
+  it("links the DataAPI download_url as is, else the legacy download_path", () => {
+    vi.stubEnv("NEXT_PUBLIC_DOWNLOAD_URL", "https://download.fcpxstudio.shop");
+    const url = "https://download.fcpxstudio.shop/light_leaks/FCPX%20Light%20Leaks%20Studio.zip";
+    expect(versionHref({ download_url: url })).toBe(url);
+    expect(versionHref({ download_url: url, download_path: "ignored/x.zip" })).toBe(url);
+    expect(versionHref({ download_path: "light_leaks/FCPX Light Leaks Studio.zip" })).toBe(url);
+    expect(versionHref({})).toBeUndefined();
+    vi.unstubAllEnvs();
+  });
+
+  it("reads the file extension of a download path or URL", () => {
     expect(fileExtension("trim-assist/TrimAssist-1.2.0.pkg")).toBe(".pkg");
     expect(fileExtension("light_leaks/FCPX Light Leaks Studio.zip")).toBe(".zip");
+    expect(fileExtension("https://download.fcpxstudio.shop/light_leaks/FCPX%20Light%20Leaks%20Studio.zip")).toBe(".zip");
     expect(fileExtension("dir.v2/README")).toBe("");
   });
 });
