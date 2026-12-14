@@ -195,7 +195,7 @@
     "version": "Version {label}",
     "latest": "Latest",
     "seeAll": "All versions and downloads",
-    "downloads": "Version history and downloads",
+    "downloads": "Version history",
     "pageTitle": "Version history",
     "pageLead": "Every {name} release, with its notes and its installer.",
     "backToProduct": "Back to {name}",
