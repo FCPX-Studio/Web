@@ -335,8 +335,8 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/exten
         </Section>
       )}
 
-      {/* 10. Spécifications */}
-      <Section id="specs">
+      {/* 10. Spécifications : même fond que les Nouveautés au-dessus, pas de marge haute (sinon double espacement) */}
+      <Section id="specs" spacing="none" className={changelog.length > 0 ? "pb-(--section-y)" : "section-y"}>
         <Reveal className="wrap">
           <h2 className="type-h2 mb-10">{t("specsTitle")}</h2>
           <SpecsTable rows={specs} />
